@@ -138,7 +138,7 @@ for name,patches in PLAN.items():
         missing=[(k,mode) for k,patch in patches.items() for mode,t in patch.items() if compact(t) not in compact(text)]
         # Per-page running footer can interrupt long passages; report rather than claim exact PDF parity.
         pages=len(d)
-        links=sum(len([link for link in p.get_links() if link.get('kind')==fitz.LINK_GOTO]) for p in d)
+        links=sum(len([link for link in p.get_links() if link.get('kind') in (fitz.LINK_GOTO,fitz.LINK_NAMED) and 0<=link.get('page',-1)<len(d)]) for p in d)
         assert links>0, (name,'no internal PDF navigation')
         overflow=[i+1 for i,p in enumerate(d) if any(b[6]==0 and (b[0]<-1 or b[2]>p.rect.width+1 or b[1]<-1 or b[3]>p.rect.height+1) for b in p.get_text('blocks'))]
     report['books'][name]={'source_sha256':sha(src),'candidate_sha256':sha(target),'spine_parts':len(paths),'edited_parts':len(rows),'added_passages':sum(x['added_passages'] for x in rows),'words_added':sum(x['words_added'] for x in rows),'case_words':sum(x['case_words'] for x in rows),'developmental_words':sum(x['developmental_words'] for x in rows),'proof_pdf_pages':pages,'internal_pdf_links':links,'pdf_text_outside_page':overflow,'proof_pdf_passages_needing_manual_check':missing,'parts':rows}
