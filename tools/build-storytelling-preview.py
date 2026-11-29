@@ -90,7 +90,7 @@ for name,patches in PLAN.items():
             heading=check.xpath('//*[local-name()="h1" or local-name()="h2"]')
             rows.append({'part':int(part),'title':norm(heading[0]) if heading else path,'added_passages':len(additions),'words_added':sum(len(t.split()) for t in patch.values()),'original_content_preserved':True})
         with zipfile.ZipFile(target,'w') as w:
-            for info in z.infolist(): w.writestr(info,changed.get(info.filename,z.read(info.filename)))
+            for info in z.infolist(): w.writestr(copy.copy(info),changed.get(info.filename,z.read(info.filename)))
         with zipfile.ZipFile(target) as w:
             assert w.testzip() is None
             assert spine(w)==paths
