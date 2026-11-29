@@ -5,6 +5,13 @@ ROOT=pathlib.Path.cwd()
 OUT=ROOT/'storytelling-preview'; OUT.mkdir(exist_ok=True)
 BASE='12b1bec6d4f379def5f19b07e3ddbd4dae5d194c'
 PLAN=json.loads((ROOT/'docs/editorial/storytelling-patches-20261129.json').read_text())
+for extra_file in ('developmental-culinary-20261129.json','developmental-dapur-20261129.json'):
+    extra=json.loads((ROOT/'docs/editorial'/extra_file).read_text())
+    for book,parts in extra.items():
+        for part,content in parts.items():
+            prior=PLAN.setdefault(book,{}).get(part,{})
+            # Put substantive paragraphs before the storytelling closing bridge.
+            PLAN[book][part]={**{k:v for k,v in prior.items() if k!='end'},**{'enrichment_'+str(i):p for i,p in enumerate(content.split('\n\n')) if p.strip()},**({'end':prior['end']} if 'end' in prior else {})}
 X='http://www.w3.org/1999/xhtml'
 NS={'c':'urn:oasis:names:tc:opendocument:xmlns:container','o':'http://www.idpf.org/2007/opf'}
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -74,12 +81,14 @@ for name,patches in PLAN.items():
                 assert text.strip() and text not in norm(tree), (name,part,mode)
                 if mode=='start': anchor=ps[0]; side=0
                 elif mode=='end': anchor=ps[-1]; side=1
+                elif mode.startswith('enrichment_'): anchor=ps[-1]; side=0
                 elif mode=='before_last':
                     # Existing owner-approved forewords and signature remain untouched.
                     anchor=next((p for p in ps if norm(p).startswith('Noferi (Ferry)')),ps[-1])
                     side=0
                 else: raise ValueError(mode)
                 p=para(text,anchor); parent=anchor.getparent()
+                if text in ('Biaya dan kepemilikan setelah rilis','Serah terima kepada klien — rancangan, bukan klaim pengalaman','Register bukti dan keterbatasan pengalaman'): p.tag='{'+X+'}h2'
                 parent.insert(parent.index(anchor)+side,p); additions.append(p)
             data=E.tostring(tree,encoding='utf-8',xml_declaration=True)
             check=E.fromstring(data)
@@ -88,7 +97,7 @@ for name,patches in PLAN.items():
             assert all(norm(p) in norm(check) for p in additions), (name,part,'addition missing')
             changed[path]=data
             heading=check.xpath('//*[local-name()="h1" or local-name()="h2"]')
-            rows.append({'part':int(part),'title':norm(heading[0]) if heading else path,'added_passages':len(additions),'words_added':sum(len(t.split()) for t in patch.values()),'original_content_preserved':True})
+            rows.append({'part':int(part),'title':norm(heading[0]) if heading else path,'added_passages':len(additions),'words_added':sum(len(t.split()) for t in patch.values()),'developmental_words':sum(len(t.split()) for k,t in patch.items() if k.startswith('enrichment_')),'original_content_preserved':True})
         with zipfile.ZipFile(target,'w') as w:
             for info in z.infolist(): w.writestr(copy.copy(info),changed.get(info.filename,z.read(info.filename)))
         with zipfile.ZipFile(target) as w:
@@ -105,7 +114,7 @@ for name,patches in PLAN.items():
         missing=[(k,mode) for k,patch in patches.items() for mode,t in patch.items() if compact(t) not in compact(text)]
         # Per-page running footer can interrupt long passages; report rather than claim exact PDF parity.
         pages=len(d)
-    report['books'][name]={'source_sha256':sha(src),'candidate_sha256':sha(target),'spine_parts':len(paths),'edited_parts':len(rows),'added_passages':sum(x['added_passages'] for x in rows),'words_added':sum(x['words_added'] for x in rows),'proof_pdf_pages':pages,'proof_pdf_passages_needing_manual_check':missing,'parts':rows}
+    report['books'][name]={'source_sha256':sha(src),'candidate_sha256':sha(target),'spine_parts':len(paths),'edited_parts':len(rows),'added_passages':sum(x['added_passages'] for x in rows),'words_added':sum(x['words_added'] for x in rows),'developmental_words':sum(x['developmental_words'] for x in rows),'proof_pdf_pages':pages,'proof_pdf_passages_needing_manual_check':missing,'parts':rows}
     print(name,len(paths),len(rows),pages,'proof missing',missing)
 (OUT/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
 print('STORYTELLING_CANDIDATE_EPUB_INTEGRITY_PASS')
