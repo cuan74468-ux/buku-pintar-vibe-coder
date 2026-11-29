@@ -9,6 +9,8 @@ import fitz
 ROOT=Path(__file__).resolve().parents[1]
 PLAN=json.loads((ROOT/'tests/editorial-revisions-20261129.json').read_text())
 BOOKS=['modal-nekat','tekor','Dapur_Vibe_Coder']
+BASE=Path(os.environ.get('EDITORIAL_BASELINE_DIR',str(ROOT)))
+def source(book,ext): return (BASE if book in PLAN else ROOT)/(book+'.'+ext)
 PROTECTED={'Dapur_Vibe_Coder.pdf':'e3662eaba94dc5314d0dcae0e32d5bb3ae421af8','Dapur_Vibe_Coder.epub':'d487f77c551922e548848bafadee23929819557e','assets/web/reader-content.zip':'be24927c6ea589c85f232412bf51b9ada5b79f2d'}
 REPORT=Path(os.environ.get('EDITORIAL_REPORT_DIR',str(ROOT/'editorial-qa-output')))
 REPORT.mkdir(parents=True,exist_ok=True)
@@ -123,6 +125,18 @@ def patch_pdf(src,dst,pairs,slug):
         bypage=collections.defaultdict(list)
         for old,records in hits.items():
             for item in records: bypage[item['page']].append(item)
+        # Reflow the complete opening, preserving the signature and page count.
+        intro=[x for old,new in pairs[3:8] for x in hits[old]]
+        assert len(intro)==5 and len({x['page'] for x in intro})==1, 'Unexpected opening structure'
+        ip=intro[0]['page']
+        signature=locations(doc,[(t,t) for t in ['Noferi (Ferry)','Lubuklinggau, Sumatera Selatan']])
+        sign=[x for t in ['Noferi (Ferry)','Lubuklinggau, Sumatera Selatan'] for x in signature[t] if x['page']==ip]
+        assert len(sign)==2, 'Unexpected opening signature'
+        grouped=intro+sign
+        bounds=fitz.Rect(grouped[0]['box'])
+        for item in grouped[1:]: bounds|=item['box']
+        merged=dict(intro[0],box=bounds,rects=[r for x in grouped for r in x['rects']],new='\n\n'.join(x['new'] for x in intro if x['new'])+'\n\nNoferi (Ferry)\nLubuklinggau, Sumatera Selatan',reflow=True)
+        bypage[ip]=[x for x in bypage[ip] if not any(x is old for old in intro)]+[merged]
         old_render={i:raster(p)[0] for i,p in enumerate(doc)}
         original_count=len(doc)
         original_meta=doc.metadata
@@ -179,7 +193,7 @@ def patch_pdf(src,dst,pairs,slug):
                 # Avoid shrinking body below 9 pt or losing more than 25% of original type size.
                 floor=min(size,max(9,size*.75))
                 while size>=floor-0.001:
-                    result=p.insert_textbox(box,item['new'],fontname=fontname,fontfile=str(fontfile),fontsize=size,color=color,align=fitz.TEXT_ALIGN_LEFT)
+                    result=p.insert_textbox(box,item['new'],fontname=fontname,fontfile=str(fontfile),fontsize=size,color=color,align=fitz.TEXT_ALIGN_LEFT,**({'lineheight':1.32} if item.get('reflow') else {}))
                     if result>=0: break
                     size-=.25
                 else: raise AssertionError(f'{slug} page {idx+1}: replacement does not fit: {item["new"][:60]}')
@@ -224,39 +238,41 @@ def pdf_audit(corpora):
         for item in corpora[b]['blocks']: bb[item['text']].append(item['page'])
         same=[]
         for t in sorted(aa.keys()&bb.keys()):
-            same.append({'text':t,'a_pages':aa[t],'b_pages':bb[t],'metadata_or_page_number':t in META or bool(re.fullmatch(r'\d+|Halaman \d+|Daftar Isi|Daftar isi',t))})
+            same.append({'text':t,'a_pages':aa[t],'b_pages':bb[t],'metadata_or_page_number':t in META or bool(re.fullmatch(r'\d+|Halaman \d+|Daftar Isi|Daftar isi|Noferi(?: \(Ferry\))? · Linggau AI Studio(?: \d+)?|(?:\.\s*)+\d+',t))})
         rows.append({'pair':[a,b],'blocks':[len(corpora[a]['blocks']),len(corpora[b]['blocks'])],'matches':same,'matching_pairs':sum(len(x['a_pages'])*len(x['b_pages']) for x in same)})
     return rows
 def main():
     protected()
-    before={b:scan_epub(ROOT/(b+'.epub')) for b in BOOKS}
+    before={b:scan_epub(source(b,'epub')) for b in BOOKS}
     optimized=scan_epub(ROOT/'assets/web/reader-content.zip')
     assert optimized['parts']==before['Dapur_Vibe_Coder']['parts'],'Dapur reader and EPUB diverge'
-    report={'baseline':audit(before),'pdf_before':pdf_audit({b:scan_pdf(ROOT/(b+'.pdf')) for b in BOOKS}),'part_counts':{b:len(before[b]['parts']) for b in BOOKS},'protected':PROTECTED,'pdf':{}}
+    report={'baseline':audit(before),'pdf_before':pdf_audit({b:scan_pdf(source(b,'pdf')) for b in BOOKS}),'part_counts':{b:len(before[b]['parts']) for b in BOOKS},'protected':PROTECTED,'pdf':{}}
     (REPORT/'comparison-before.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
     with tempfile.TemporaryDirectory() as tmp:
         temp=Path(tmp)
         for b in PLAN:
-            patch_epub(ROOT/(b+'.epub'),temp/(b+'.epub'),PLAN[b])
-            report['pdf'][b]=patch_pdf(ROOT/(b+'.pdf'),temp/(b+'.pdf'),PLAN[b],b)
+            patch_epub(source(b,'epub'),temp/(b+'.epub'),PLAN[b])
+            report['pdf'][b]=patch_pdf(source(b,'pdf'),temp/(b+'.pdf'),PLAN[b],b)
         after={b:scan_epub(temp/(b+'.epub') if b in PLAN else ROOT/(b+'.epub')) for b in BOOKS}
         report['after']=audit(after)
         report['pdf_after']=pdf_audit({b:scan_pdf(temp/(b+'.pdf') if b in PLAN else ROOT/(b+'.pdf')) for b in BOOKS})
         print('PDF_COMPARISON',json.dumps(report['pdf_after'],ensure_ascii=False))
         print('INFORMAL_LANGUAGE',json.dumps({b:[{'part':p['part'],'blocks':[t for t in p['blocks'] if 'wkwkwk' in t.lower()]} for p in after[b]['parts'] if 'wkwkwk' in p['text'].lower()] for b in PLAN},ensure_ascii=False))
+        for comparison in report['pdf_after']:
+            assert not [m for m in comparison['matches'] if not m['metadata_or_page_number']],comparison
         for comparison in report['after']:
             assert not comparison['identical_sections'],comparison
             assert not [m for m in comparison['matches'] if not m['exempt']],comparison
         assert all(len(after[b]['parts'])==len(before[b]['parts']) for b in BOOKS)
         for b in PLAN:
-            assert 'wkwkwk' not in after[b]['parts'][4]['text'].lower()
+            assert not any('wkwkwk' in p['text'].lower() for p in after[b]['parts']),b
             report.setdefault('informal_language_outside_intro',{})[b]=[{'part':p['part'],'blocks':[t for t in p['blocks'] if 'wkwkwk' in t.lower()]} for p in after[b]['parts'] if 'wkwkwk' in p['text'].lower()]
             for i,(old,new) in enumerate(PLAN[b]):
                 if new: assert any(norm(new) in p['text'] for p in after[b]['parts']),new
                 assert not any(norm(old) in p['text'] for p in after[b]['parts']),old
-            report['pdf'][b]['sha256_before']=sha(ROOT/(b+'.pdf'))
+            report['pdf'][b]['sha256_before']=sha(source(b,'pdf'))
             report['pdf'][b]['sha256_after']=sha(temp/(b+'.pdf'))
-            report['pdf'][b]['epub_sha256_before']=sha(ROOT/(b+'.epub'))
+            report['pdf'][b]['epub_sha256_before']=sha(source(b,'epub'))
             report['pdf'][b]['epub_sha256_after']=sha(temp/(b+'.epub'))
         report['status']='PASS'
         (REPORT/'comparison-after.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
