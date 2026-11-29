@@ -36,7 +36,8 @@ for book,parts in author_more.items():
 # Two exact chronology corrections, confirmed in the author's interview.
 CORRECTIONS={
  'modal-nekat':{'6':('Catatan yang sama menyebut saya mulai ikut mengembangkan usaha sekitar tahun 2008.','Saya ikut membantu usaha keluarga sebelum membuka usaha sendiri.')},
- 'tekor':{'6':('Dalam catatan sejarah keluarga, saya mulai ikut mengembangkan usaha sekitar tahun 2008.','Pada tahun 2008 saya membuka usaha mandiri dengan brand dan produk yang sama; keterlibatan saya membantu orang tua sudah dimulai sebelumnya.')}
+ 'tekor':{'6':('Dalam catatan sejarah keluarga, saya mulai ikut mengembangkan usaha sekitar tahun 2008.','Pada tahun 2008 saya membuka usaha mandiri dengan brand dan produk yang sama; keterlibatan saya membantu orang tua sudah dimulai sebelumnya.')},
+ 'Dapur_Vibe_Coder':{'15':('ganti baris PASS dengan hasil spesifik dan bukti.','perbarui STATUS TES dengan hasil spesifik dan bukti.')}
 }
 assert 2400000/8000==300
 assert 100+50==135+8+5+2
