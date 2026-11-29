@@ -1,0 +1,60 @@
+name: Editorial revision and artifact QA
+on:
+  push:
+    branches: [audit/editorial-antiduplikasi-20261129]
+    paths:
+      - 'tests/editorial-revisions-20261129.json'
+      - 'tests/editorial-rebuild.py'
+      - '.github/workflows/editorial-revision.yml'
+permissions:
+  contents: read
+concurrency:
+  group: editorial-antiduplikasi-20261129
+  cancel-in-progress: false
+jobs:
+  revise:
+    if: github.ref == 'refs/heads/audit/editorial-antiduplikasi-20261129' && github.repository == 'cuan74468-ux/buku-pintar-vibe-coder'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install PDF tools
+        run: python -m pip install 'PyMuPDF==1.26.6'
+      - name: Build and compare
+        run: python tests/editorial-rebuild.py
+      - name: Existing Design QA
+        run: |
+          node --check js/reader.js
+          node --check js/site.js
+          node --check js/library.js
+          node --test tests/site.test.cjs
+      - name: Verify allowed change set and commit candidate assets
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = audit/editorial-antiduplikasi-20261129
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git diff --name-only | sort)" = "$(printf '%s\n' modal-nekat.epub modal-nekat.pdf tekor.epub tekor.pdf | sort)"
+          mkdir -p docs/editorial
+          cp editorial-qa-output/comparison-before.json docs/editorial/20261129-before.json
+          cp editorial-qa-output/comparison-after.json docs/editorial/20261129-after.json
+          git add -- modal-nekat.epub modal-nekat.pdf tekor.epub tekor.pdf docs/editorial/20261129-before.json docs/editorial/20261129-after.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Apply verified book-specific editorial revisions'
+          git push origin HEAD:refs/heads/audit/editorial-antiduplikasi-20261129
+      - name: Preserve comparison reports and PDF page renders
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editorial-comparison-and-render
+          path: editorial-qa-output/
+          if-no-files-found: warn
+          retention-days: 14
