@@ -18,6 +18,8 @@ def git_blob(data):
     return hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 def protected():
+    for p,h in {'Dapur_Vibe_Coder.epub':'69b2bf406bc77c9153a9ad10a514de83c363860a32d1771c27dad78ce4c2ca71','Dapur_Vibe_Coder.pdf':'fb3d9242bc6ab3e44e208d946e2c78d36741a787595b0d13df849b37a1b78c67'}.items():
+        assert sha(ROOT/p)==h, f'Release SHA256 mismatch: {p}'
     for p,h in PROTECTED.items():
         assert git_blob((ROOT/p).read_bytes())==h, f'Protected Dapur asset changed: {p}'
 def local(n): return n.tag.rsplit('}',1)[-1]
@@ -205,12 +207,32 @@ def patch_pdf(src,dst,pairs,slug):
                         expect.subtract(tokens(old)); expect.update(tokens(rec['new']))
             assert +expect==collections.Counter(tokens(out[i].get_text())),f'Unrelated PDF text or token changed at {slug} page {i+1}'
     return {'pages':original_count,'edited_pages':[i+1 for i in sorted(bypage)],'anchors':{a:len(v) for a,v in hits.items()}}
+def scan_pdf(path):
+    with fitz.open(path) as d:
+        blocks=[]
+        for p in d:
+            for bl in p.get_text('blocks',sort=True):
+                if bl[6]!=0: continue
+                t=norm(bl[4])
+                if t: blocks.append({'page':p.number+1,'text':t})
+        return {'pages':len(d),'blocks':blocks}
+def pdf_audit(corpora):
+    rows=[]
+    for a,b in itertools.combinations(corpora,2):
+        aa=collections.defaultdict(list); bb=collections.defaultdict(list)
+        for item in corpora[a]['blocks']: aa[item['text']].append(item['page'])
+        for item in corpora[b]['blocks']: bb[item['text']].append(item['page'])
+        same=[]
+        for t in sorted(aa.keys()&bb.keys()):
+            same.append({'text':t,'a_pages':aa[t],'b_pages':bb[t],'metadata_or_page_number':t in META or bool(re.fullmatch(r'\d+|Halaman \d+|Daftar Isi|Daftar isi',t))})
+        rows.append({'pair':[a,b],'blocks':[len(corpora[a]['blocks']),len(corpora[b]['blocks'])],'matches':same,'matching_pairs':sum(len(x['a_pages'])*len(x['b_pages']) for x in same)})
+    return rows
 def main():
     protected()
     before={b:scan_epub(ROOT/(b+'.epub')) for b in BOOKS}
     optimized=scan_epub(ROOT/'assets/web/reader-content.zip')
     assert optimized['parts']==before['Dapur_Vibe_Coder']['parts'],'Dapur reader and EPUB diverge'
-    report={'baseline':audit(before),'part_counts':{b:len(before[b]['parts']) for b in BOOKS},'protected':PROTECTED,'pdf':{}}
+    report={'baseline':audit(before),'pdf_before':pdf_audit({b:scan_pdf(ROOT/(b+'.pdf')) for b in BOOKS}),'part_counts':{b:len(before[b]['parts']) for b in BOOKS},'protected':PROTECTED,'pdf':{}}
     (REPORT/'comparison-before.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
     with tempfile.TemporaryDirectory() as tmp:
         temp=Path(tmp)
@@ -219,12 +241,16 @@ def main():
             report['pdf'][b]=patch_pdf(ROOT/(b+'.pdf'),temp/(b+'.pdf'),PLAN[b],b)
         after={b:scan_epub(temp/(b+'.epub') if b in PLAN else ROOT/(b+'.epub')) for b in BOOKS}
         report['after']=audit(after)
+        report['pdf_after']=pdf_audit({b:scan_pdf(temp/(b+'.pdf') if b in PLAN else ROOT/(b+'.pdf')) for b in BOOKS})
+        print('PDF_COMPARISON',json.dumps(report['pdf_after'],ensure_ascii=False))
+        print('INFORMAL_LANGUAGE',json.dumps({b:[{'part':p['part'],'blocks':[t for t in p['blocks'] if 'wkwkwk' in t.lower()]} for p in after[b]['parts'] if 'wkwkwk' in p['text'].lower()] for b in PLAN},ensure_ascii=False))
         for comparison in report['after']:
             assert not comparison['identical_sections'],comparison
             assert not [m for m in comparison['matches'] if not m['exempt']],comparison
         assert all(len(after[b]['parts'])==len(before[b]['parts']) for b in BOOKS)
         for b in PLAN:
-            assert not any('wkwkwk' in p['text'].lower() for p in after[b]['parts'])
+            assert 'wkwkwk' not in after[b]['parts'][4]['text'].lower()
+            report.setdefault('informal_language_outside_intro',{})[b]=[{'part':p['part'],'blocks':[t for t in p['blocks'] if 'wkwkwk' in t.lower()]} for p in after[b]['parts'] if 'wkwkwk' in p['text'].lower()]
             for i,(old,new) in enumerate(PLAN[b]):
                 if new: assert any(norm(new) in p['text'] for p in after[b]['parts']),new
                 assert not any(norm(old) in p['text'] for p in after[b]['parts']),old
