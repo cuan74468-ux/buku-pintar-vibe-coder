@@ -28,6 +28,20 @@ assert 30*8000-175000==65000 and 1400000-900000-700000-300000==-500000
 assert (6+14-5-14.5)*70000==35000
 assert 500*7000-3800000==-300000 and 17*6000>=50*2000>16*6000
 assert 2*12000+15000==39000
+author_more=json.loads((ROOT/'docs/editorial/author-integrated-20261129.json').read_text())
+for book,parts in author_more.items():
+    for part,content in parts.items():
+        prior=PLAN[book][part]
+        PLAN[book][part]={**{k:v for k,v in prior.items() if k not in ('case','end')},**{'author_'+str(i):p for i,p in enumerate(content.split('\n\n')) if p.strip()},**{k:v for k,v in prior.items() if k in ('case','end')}}
+# Two exact chronology corrections, confirmed in the author's interview.
+CORRECTIONS={
+ 'modal-nekat':{'6':('Catatan yang sama menyebut saya mulai ikut mengembangkan usaha sekitar tahun 2008.','Pada tahun 2008 saya mulai membuka usaha mandiri, terpisah dari usaha orang tua tetapi dengan brand dan produk yang sama.')},
+ 'tekor':{'6':('Dalam catatan sejarah keluarga, saya mulai ikut mengembangkan usaha sekitar tahun 2008.','Pada tahun 2008 saya membuka usaha mandiri dengan brand dan produk yang sama; keterlibatan saya membantu orang tua sudah dimulai sebelumnya.')}
+}
+assert 2400000/8000==300
+assert 100+50==135+8+5+2
+assert 120*18000+15*16000==1500000+800000+100000==2400000
+assert 600000+12*150000==2400000 and 1200000+12*60000==1920000
 X='http://www.w3.org/1999/xhtml'
 NS={'c':'urn:oasis:names:tc:opendocument:xmlns:container','o':'http://www.idpf.org/2007/opf'}
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -94,34 +108,44 @@ def proof(epub, pdf):
 report={'baseline':BASE,'scope':'candidate only; no live or released assets changed','books':{}}
 for name,patches in PLAN.items():
     src=ROOT/(name+'.epub'); target=OUT/(name+'-storytelling-candidate.epub')
-    rows=[]; changed={}
+    rows=[]; changed={}; corrections=[]
     with zipfile.ZipFile(src) as z:
         paths=spine(z)
         for part,patch in sorted(patches.items(),key=lambda q:int(q[0])):
             path=paths[int(part)-1]; tree=E.fromstring(z.read(path)); old=c14(tree); ps=prose(tree)
+            correction=CORRECTIONS.get(name,{}).get(part)
+            changed_node=None; old_text=None
+            if correction:
+                before,after=correction
+                matches=[n for n in ps if n.text and before in n.text]
+                assert len(matches)==1,(name,part,'chronology anchor mismatch')
+                changed_node=matches[0]; old_text=changed_node.text
+                changed_node.text=old_text.replace(before,after,1)
+                corrections.append({'part':int(part),'before':before,'after':after})
             assert ps, (name,part,path)
             additions=[]
             for mode,text in patch.items():
                 assert text.strip() and text not in norm(tree), (name,part,mode)
                 if mode=='start': anchor=ps[0]; side=0
                 elif mode=='end': anchor=ps[-1]; side=1
-                elif mode.startswith('enrichment_') or mode=='case': anchor=ps[-1]; side=0
+                elif mode.startswith(('enrichment_','author_')) or mode=='case': anchor=ps[-1]; side=0
                 elif mode=='before_last':
                     # Existing owner-approved forewords and signature remain untouched.
                     anchor=next((p for p in ps if norm(p).startswith('Noferi (Ferry)')),ps[-1])
                     side=0
                 else: raise ValueError(mode)
                 p=para(text,anchor); parent=anchor.getparent()
-                if text in ('Biaya dan kepemilikan setelah rilis','Serah terima kepada klien — rancangan, bukan klaim pengalaman','Register bukti dan keterbatasan pengalaman'): p.tag='{'+X+'}h2'
+                if text in ('Menghitung modal yang tidak tercantum dalam rekening','Uji apakah warung dapat berjalan tanpa instruksi terus-menerus','Mengikuti perjalanan bakso sampai menjadi penerimaan','Dari cerewet menjadi pengelola proses','Mengapa data real-time belum tentu benar','Biaya yang menentukan apakah aplikasi terus dipakai','Biaya dan kepemilikan setelah rilis','Serah terima kepada klien — rancangan, bukan klaim pengalaman','Register bukti dan keterbatasan pengalaman'): p.tag='{'+X+'}h2'
                 parent.insert(parent.index(anchor)+side,p); additions.append(p)
             data=E.tostring(tree,encoding='utf-8',xml_declaration=True)
             check=E.fromstring(data)
             for p in additions: p.getparent().remove(p)
+            if changed_node is not None: changed_node.text=old_text
             assert c14(tree)==old, (name,part,'original XML changed')
             assert all(norm(p) in norm(check) for p in additions), (name,part,'addition missing')
             changed[path]=data
             heading=check.xpath('//*[local-name()="h1" or local-name()="h2"]')
-            rows.append({'part':int(part),'title':norm(heading[0]) if heading else path,'added_passages':len(additions),'words_added':sum(len(t.split()) for t in patch.values()),'case_words':sum(len(t.split()) for k,t in patch.items() if k=='case'),'developmental_words':sum(len(t.split()) for k,t in patch.items() if k.startswith('enrichment_')),'original_content_preserved':True})
+            rows.append({'part':int(part),'title':norm(heading[0]) if heading else path,'added_passages':len(additions),'words_added':sum(len(t.split()) for t in patch.values()),'case_words':sum(len(t.split()) for k,t in patch.items() if k=='case'),'developmental_words':sum(len(t.split()) for k,t in patch.items() if k.startswith('enrichment_')),'original_content_preserved_except_confirmed_correction':True})
         with zipfile.ZipFile(target,'w') as w:
             for info in z.infolist(): w.writestr(copy.copy(info),changed.get(info.filename,z.read(info.filename)))
         with zipfile.ZipFile(target) as w:
@@ -141,7 +165,7 @@ for name,patches in PLAN.items():
         links=sum(len([link for link in p.get_links() if link.get('kind') in (fitz.LINK_GOTO,fitz.LINK_NAMED) and 0<=link.get('page',-1)<len(d)]) for p in d)
         assert links>0, (name,'no internal PDF navigation')
         overflow=[i+1 for i,p in enumerate(d) if any(b[6]==0 and (b[0]<-1 or b[2]>p.rect.width+1 or b[1]<-1 or b[3]>p.rect.height+1) for b in p.get_text('blocks'))]
-    report['books'][name]={'source_sha256':sha(src),'candidate_sha256':sha(target),'spine_parts':len(paths),'edited_parts':len(rows),'added_passages':sum(x['added_passages'] for x in rows),'words_added':sum(x['words_added'] for x in rows),'case_words':sum(x['case_words'] for x in rows),'developmental_words':sum(x['developmental_words'] for x in rows),'proof_pdf_pages':pages,'internal_pdf_links':links,'pdf_text_outside_page':overflow,'proof_pdf_passages_needing_manual_check':missing,'parts':rows}
+    report['books'][name]={'source_sha256':sha(src),'candidate_sha256':sha(target),'spine_parts':len(paths),'edited_parts':len(rows),'added_passages':sum(x['added_passages'] for x in rows),'words_added':sum(x['words_added'] for x in rows),'case_words':sum(x['case_words'] for x in rows),'developmental_words':sum(x['developmental_words'] for x in rows),'proof_pdf_pages':pages,'internal_pdf_links':links,'pdf_text_outside_page':overflow,'proof_pdf_passages_needing_manual_check':missing,'parts':rows,'chronology_corrections':corrections}
     print(name,len(paths),len(rows),pages,'proof missing',missing)
 (OUT/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
 print('STORYTELLING_CANDIDATE_EPUB_INTEGRITY_PASS')
