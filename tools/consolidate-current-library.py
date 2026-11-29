@@ -58,9 +58,9 @@ for item in catalog['books']:
     s=s.replace('js/reader.js?v=20261128-multibook','js/reader.js?v=20261129-current')
     s=s.replace('Pembaca online · isi EPUB asli','Pembaca online · '+str(pages)+' halaman PDF')
     s=s.replace('<span class="eyebrow">Edisi 1</span>','<span class="eyebrow">Noferi (Ferry)</span>')
-    s=s.replace('Sampul Dapur Vibe Coder Edisi 1','Sampul Dapur Vibe Coder')
+    s=s.replace('Sampul Dapur Vibe Coder Edisi 1','Sampul Dapur Vibe Coder').replace('Edisi 1','Diperbarui 29 November 2026')
     for ext,new in book['downloads'].items():
-        old=PathName=Path= P(new).name
+        old=P(new).name
         s=s.replace('https://github.com/cuan74468-ux/buku-pintar-vibe-coder/releases/download/dapur-vibe-coder/'+old,new).replace('href="'+old+'"','href="'+new+'"')
     s=s.replace('Memuat isi EPUB asli.','Memuat isi buku.')
     write(current,s)
@@ -125,4 +125,12 @@ for b in catalog['books']:
 write('feed.xml','<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Pustaka Digital Linggau AI Studio</title><link>'+base+'</link><description>Koleksi digital gratis.</description><language>id-ID</language>'+''.join(items)+'</channel></rss>')
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+base+p+'</loc><lastmod>'+date+'</lastmod></url>' for p in ['',*[x for b in catalog['books'] for x in (b['detailUrl'],b['readerUrl'])]])+'</urlset>')
 assert all(sha(p)==h for p,h in protected.items())
+# Structured inventory for the next wave of public assets; no private Drive URL is exposed.
+from lxml import html as LH
+page=LH.fromstring(read('index.html'))
+resources=[]
+for i,a in enumerate(page.xpath('//*[@id="chapter-1"]//a[contains(@class,"resource")]')):
+    resources.append({'id':['chapter-1-registration','chapter-1-classroom','chapter-1-video'][i],'type':['class-registration','course','video'][i],'title':a.xpath('.//h3')[0].text_content(),'description':a.xpath('.//p')[0].text_content(),'url':a.get('href'),'status':'published','access':'free','requiresAccount':i!=2})
+assert len(resources)==3
+write('data/resources.json',json.dumps({'schemaVersion':1,'lastUpdated':date,'resources':resources},ensure_ascii=False,indent=2)+'\n')
 print('CURRENT_EDITION_READY',[(b['title'],b['pages']) for b in catalog['books']])
