@@ -14,10 +14,10 @@ test('real first book, PDF EPUB and cover are intact',()=>{
     assert(fs.existsSync(path.join(root,name)),name+' should exist');
   }
   for(const name of ['Dapur_Vibe_Coder.pdf','Dapur_Vibe_Coder.epub']){
-    assert(detail.split('href="https://github.com/cuan74468-ux/buku-pintar-vibe-coder/releases/download/dapur-vibe-coder/'+name+'" download').length-1>=2);
+    assert(detail.split('href="edisi-pengembangan/'+name+'" download').length-1>=2);
     assert(home.includes(name),'The homepage must offer real downloads even without JS');
   }
-  assert(home.includes('Dapur_Vibe_Coder_Mockup.jpg')&&detail.includes('Dapur_Vibe_Coder_Mockup.jpg'));
+  assert(home.includes('assets/web/mockup.webp')&&detail.includes('assets/web/mockup.webp'));
   assert(home.includes('buku-pintar-vibe-coder-edisi-1.html'));
 });
 
@@ -46,7 +46,7 @@ test('catalog represents verified titles only and paths resolve',()=>{
       assert(book.downloads.pdf||book.downloads.epub);
     }
   }
-  assert.equal(catalog.books[0].publishedAt,'2026-11-04');
+  assert.equal(catalog.books[0].publishedAt,'2026-11-29');
   assert.equal(catalog.books[0].status,'published');
   assert(rss.includes('Dapur Vibe Coder')&&rss.includes('Dapur_Vibe_Coder.pdf'));
 });
@@ -123,9 +123,9 @@ test('design remains browser-only, accessible, mobile-ready and safe from inject
 
 test('free Chapter 1 and reader contracts',()=>{const reader=read('baca.html'),js=read('js/reader.js');new vm.Script(js);for(const s of [home,detail]){assert(s.includes('Gratis Rp0'));assert(s.includes('ozzbygx3'));assert(s.includes('1FAIpQLSfzESJyEBbfKCbc8-xBmmF4muhKqjSzf9E40__3sTAUe01NOA'));assert(s.includes('PLcs3Kh8r8dmw'));assert(s.includes('baca.html'));}assert(libraryJS.includes('toolbar.hidden=published.length===0'));for(const id of ['readerSearch','readerToc','chapterSelect','readerContent','prevChapter','nextChapter','fontMinus','fontPlus'])assert(reader.includes('id="'+id+'"'));assert(js.includes("DecompressionStream('deflate-raw')")&&js.includes('createTextNode')&&!js.includes('innerHTML'));assert(read('sitemap.xml').includes('baca.html'));});
 
- test('approved book identity and public version policy',()=>{const book=catalog.books[0];assert.equal(book.title,'Dapur Vibe Coder');assert.equal(book.cover,'Dapur_Vibe_Coder_Mockup.jpg');for(const doc of [home,detail,read('baca.html')]){assert(!/Versi 4\.0|Buku Pintar Vibe Coder/.test(doc));}for(const name of ['Dapur_Vibe_Coder_Sampul.jpg','Dapur_Vibe_Coder_Mockup.jpg','Dapur_Vibe_Coder.pdf','Dapur_Vibe_Coder.epub'])assert(fs.existsSync(path.join(root,name)),name);for(const ext of ['pdf','epub'])assert.deepEqual(fs.readFileSync(path.join(root,'Dapur_Vibe_Coder.'+ext)),fs.readFileSync(path.join(root,'Buku_Pintar_Vibe_Coder_Edisi1.'+ext)));assert(rss.includes('length="'+fs.statSync(path.join(root,'Dapur_Vibe_Coder.pdf')).size+'"'));});
+ test('approved book identity and public version policy',()=>{const book=catalog.books[0];assert.equal(book.title,'Dapur Vibe Coder');assert.equal(book.cover,'Dapur_Vibe_Coder_Mockup.jpg');for(const doc of [home,detail,read('baca.html')]){assert(!/Versi 4\.0|Buku Pintar Vibe Coder/.test(doc));}for(const name of ['Dapur_Vibe_Coder_Sampul.jpg','Dapur_Vibe_Coder_Mockup.jpg','Dapur_Vibe_Coder.pdf','Dapur_Vibe_Coder.epub'])assert(fs.existsSync(path.join(root,name)),name);for(const ext of ['pdf','epub'])assert.deepEqual(fs.readFileSync(path.join(root,'Dapur_Vibe_Coder.'+ext)),fs.readFileSync(path.join(root,'Buku_Pintar_Vibe_Coder_Edisi1.'+ext)));assert(rss.includes('length="'+fs.statSync(path.join(root,'edisi-pengembangan/Dapur_Vibe_Coder.pdf')).size+'"'));});
 
-test('all visible ebook downloads route to verified release; offline reader files preserved',()=>{const release='https://github.com/cuan74468-ux/buku-pintar-vibe-coder/releases/download/dapur-vibe-coder/';for(const doc of [home,detail,read('baca.html')]){assert(!/href="Dapur_Vibe_Coder\.(pdf|epub)" download/.test(doc));assert(doc.includes(release+'Dapur_Vibe_Coder.pdf'));}assert(libraryJS.includes(release));assert(read('js/reader.js').includes('Dapur_Vibe_Coder.epub'));});
+test('only current editions are promoted; original assets remain immutable',()=>{const crypto=require('node:crypto');const manifest=JSON.parse(read('edisi-pengembangan/manifest.json'));assert.equal(manifest.status,'published');for(const [file,sha] of Object.entries(manifest.protected_original_sha256)){assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex'),sha);}for(const b of catalog.books){for(const file of Object.values(b.downloads)){assert(file.startsWith('edisi-pengembangan/'));assert(home.includes('href="'+file+'"'));assert(read(b.detailUrl).includes('href="'+file+'"'));}assert(!read(b.readerUrl).includes('Anda sedang membuka edisi sebelumnya'));}assert(!home.includes('id="edisi-pengembangan"'));assert(!home.includes('Pratinjau publik'));assert(!home.includes('/releases/download/dapur-vibe-coder/'));});
 
 test('GA4 consent pilot: no load before consent, canonical params, path gate, chapter dedupe',()=>{
  const src=read('js/analytics.js');
@@ -157,13 +157,13 @@ test('SEO canonical metadata, public FAQ, Book schema and sitemap are consistent
  assert.equal(book.name,catalog.books[0].title);assert.equal(book.datePublished,catalog.books[0].publishedAt);assert.equal(book.isAccessibleForFree,true);
  assert.equal(faq.mainEntity.length,5);for(const q of faq.mainEntity){assert(detail.includes('<summary>'+q.name+'</summary>'));assert(detail.includes(q.acceptedAnswer.text));}
  assert(read('robots.txt').includes('Sitemap: '+base+'sitemap.xml'));
- assert.equal([...read('sitemap.xml').matchAll(/<loc>/g)].length,10);
+ assert.equal([...read('sitemap.xml').matchAll(/<loc>/g)].length,7);
  assert(detail.includes('https://cuan74468-ux.github.io/bakso-len-1-menu/'));
 });
 
-test('local relevance is visible and truthful; national book access preserved',()=>{assert(home.includes('eBook AI Gratis dari Lubuklinggau'));assert(home.includes('Linggau AI Studio di Lubuklinggau'));assert(detail.includes('Lubuklinggau, Sumatera Selatan'));assert(detail.includes('maupun seluruh Indonesia'));assert(detail.includes('Gratis Rp0'));const schema=JSON.parse(detail.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);assert(!schema['@graph'].some(x=>x['@type']==='LocalBusiness'||x['@type']==='Restaurant'));});
+test('local relevance is visible and truthful; national book access preserved',()=>{assert(home.includes('Pustaka Digital | Linggau AI Studio'));assert(home.includes('Linggau AI Studio di Lubuklinggau'));assert(detail.includes('Lubuklinggau, Sumatera Selatan'));assert(detail.includes('maupun seluruh Indonesia'));assert(detail.includes('Gratis Rp0'));const schema=JSON.parse(detail.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);assert(!schema['@graph'].some(x=>x['@type']==='LocalBusiness'||x['@type']==='Restaurant'));});
 
-test('web derivatives are present, hash verified and originals preserved',()=>{const crypto=require('node:crypto');const manifest=JSON.parse(read('assets/web/manifest.json'));for(const [name,info] of Object.entries(manifest)){const bytes=fs.readFileSync(path.join(root,'assets/web',name));assert.equal(bytes.length,info.bytes);assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),info.sha256);}assert(home.includes('assets/web/mockup.webp'));assert(detail.includes('assets/web/mockup.webp'));assert(read('js/reader.js').includes('assets/web/reader-content.zip'));assert(read('js/reader.js').includes('Dapur_Vibe_Coder.epub'));});
+test('web derivatives are present, hash verified and originals preserved',()=>{const crypto=require('node:crypto');const manifest=JSON.parse(read('assets/web/manifest.json'));for(const [name,info] of Object.entries(manifest)){const bytes=fs.readFileSync(path.join(root,'assets/web',name));assert.equal(bytes.length,info.bytes);assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),info.sha256);}assert(home.includes('assets/web/mockup.webp'));assert(detail.includes('assets/web/mockup.webp'));assert(read('js/reader.js').includes('edisi-pengembangan/Dapur_Vibe_Coder.epub'));assert(read('js/reader.js').includes('Dapur_Vibe_Coder.epub'));});
 
 
 test('public library does not link to unreleased membership',()=>{for(const p of ['index.html','baca.html','buku-pintar-vibe-coder-edisi-1.html'])assert(!read(p).includes('ngulik-digital-member/'));});
@@ -171,6 +171,6 @@ test('public library does not link to unreleased membership',()=>{for(const p of
 
 test('Studio brand replaces the generic book icon on all pages',()=>{for(const p of ['index.html','baca.html','buku-pintar-vibe-coder-edisi-1.html']){const html=read(p);assert.match(html,/<span class="logo-icon"><img src="assets\/web\/linggau-ai-logo\.webp"/);assert.match(html,/<link rel="icon" href="assets\/web\/linggau-ai-logo\.webp"/);assert(!html.includes('<span class="logo-icon"><svg'));}});
 
-test('three approved titles appear even if catalog fetch fails',()=>{for(const b of catalog.books){assert(home.includes('data-book-id="'+b.id+'"'));assert(home.includes(b.title));}for(const b of catalog.books.slice(1)){assert(!b.edition);for(const f of Object.values(b.downloads))assert(home.includes('href="'+f+'"'));assert(rss.includes(b.title));}});
+test('three approved titles appear even if catalog fetch fails',()=>{for(const b of catalog.books){assert(home.includes('data-book-id="'+b.id+'"'));assert(home.includes(b.title));}for(const b of catalog.books){assert(!b.edition);for(const f of Object.values(b.downloads))assert(home.includes('href="'+f+'"'));assert(rss.includes(b.title));}});
 
 test('catalog parity and canonical authors for all books',()=>{for(const b of catalog.books){assert.equal(b.author,'Noferi (Ferry)');assert(b.detailUrl&&b.readerUrl);assert(home.includes('href="'+b.detailUrl+'"'));assert(home.includes('href="'+b.readerUrl+'"'));for(const p of [b.detailUrl,b.readerUrl]){const s=read(p);assert(s.includes(b.title));assert(s.includes('css/site.css'));assert(read('sitemap.xml').includes(p));}if(b.id!=='buku-pintar-vibe-coder-edisi-1'){assert(read(b.readerUrl).includes('data-book="'+b.id+'"'));assert(read(b.detailUrl).includes(b.author));assert(read(b.detailUrl).includes('href="'+b.readerUrl+'"'));}}assert(libraryJS.includes('safeFile(book.readerUrl)'));});

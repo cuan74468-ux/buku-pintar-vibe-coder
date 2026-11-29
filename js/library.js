@@ -59,11 +59,11 @@
     img.src=book.cover==='Dapur_Vibe_Coder_Mockup.jpg'?'assets/web/mockup.webp':book.cover;img.alt='Sampul '+book.title;if(book.cover==='Dapur_Vibe_Coder_Mockup.jpg'){img.width=480;img.height=720;}else img.loading='lazy';
     cover.append(img,node('span','book-cover-tag','Gratis'));
     const body=node('div','library-book-content');
-    body.append(node('span','book-category',book.category));
+    body.append(node('span','book-category','eBook · '+book.category));
     const h3=node('h3');
     h3.append(anchor(mainUrl,book.title,'',directDownload));
-    body.append(h3,node('p','',book.subtitle));
-    body.append(node('div','book-byline','Oleh '+book.author+' · '+niceDate(book.publishedAt)));
+    body.append(h3,node('p','',book.subtitle)); if(book.summary)body.append(node('p','',book.summary));
+    body.append(node('div','book-byline',book.author+' · '+(book.pages?book.pages+' halaman':niceDate(book.publishedAt))));
     const links=node('div','book-links');
     
     if(book.downloads.pdf)links.append(anchor(book.downloads.pdf,'PDF ↓','button secondary',true));
