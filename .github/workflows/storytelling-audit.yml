@@ -1,0 +1,21 @@
+name: Storytelling source audit
+on:
+  push:
+    branches: [editorial/storytelling-edisi-lanjutan]
+    paths: ['.github/workflows/storytelling-audit.yml', 'tools/storytelling-audit.py']
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/storytelling-audit.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: storytelling-source
+          path: audit-source/
+          retention-days: 14

@@ -157,7 +157,7 @@ test('SEO canonical metadata, public FAQ, Book schema and sitemap are consistent
  assert.equal(book.name,catalog.books[0].title);assert.equal(book.datePublished,catalog.books[0].publishedAt);assert.equal(book.isAccessibleForFree,true);
  assert.equal(faq.mainEntity.length,5);for(const q of faq.mainEntity){assert(detail.includes('<summary>'+q.name+'</summary>'));assert(detail.includes(q.acceptedAnswer.text));}
  assert(read('robots.txt').includes('Sitemap: '+base+'sitemap.xml'));
- assert.equal([...read('sitemap.xml').matchAll(/<loc>/g)].length,7);
+ assert.equal([...read('sitemap.xml').matchAll(/<loc>/g)].length,10);
  assert(detail.includes('https://cuan74468-ux.github.io/bakso-len-1-menu/'));
 });
 

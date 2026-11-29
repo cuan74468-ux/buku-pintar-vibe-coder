@@ -1,0 +1,20 @@
+name: Historical manuscript comparison
+on:
+  push:
+    branches: [editorial/storytelling-edisi-lanjutan]
+    paths: ['.github/workflows/manuscript-history.yml','tools/manuscript-history.py']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python tools/manuscript-history.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-manuscript-comparison
+          path: history-audit.json
+          retention-days: 14

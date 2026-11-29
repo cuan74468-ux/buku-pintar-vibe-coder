@@ -1,0 +1,59 @@
+name: Prepare public review edition
+on:
+  push:
+    branches: [editorial/storytelling-edisi-lanjutan]
+    paths: ['tools/prepare-public-review.py','tests/public-review-browser.cjs','.github/workflows/public-review.yml']
+permissions:
+  contents: write
+concurrency:
+  group: public-review-editorial-branch
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.repository == 'cuan74468-ux/buku-pintar-vibe-coder' && github.ref == 'refs/heads/editorial/storytelling-edisi-lanjutan'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: editorial/storytelling-edisi-lanjutan
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install lxml==5.3.2 weasyprint==65.1 PyMuPDF==1.26.6
+      - run: python tools/prepare-public-review.py
+      - run: python tools/audit-candidate-edition.py
+      - run: node --test tests/site.test.cjs
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/review-server.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node tools/test-candidate-exercise.cjs
+          node tests/public-review-browser.cjs
+      - name: Commit only validated public review assets on editorial branch
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = editorial/storytelling-edisi-lanjutan
+          git diff --exit-code -- Dapur_Vibe_Coder.pdf Dapur_Vibe_Coder.epub Buku_Pintar_Vibe_Coder_Edisi1.pdf Buku_Pintar_Vibe_Coder_Edisi1.epub assets/web/reader-content.zip modal-nekat.pdf modal-nekat.epub tekor.pdf tekor.epub
+          git add edisi-pengembangan/ index.html js/reader.js sitemap.xml tests/site.test.cjs baca.html buku-pintar-vibe-coder-edisi-1.html modal-nekat.html modal-nekat-baca.html tekor.html tekor-baca.html modal-nekat-revisi-baca.html tekor-revisi-baca.html dapur-vibe-coder-revisi-baca.html
+          git diff --cached --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publish review-ready books and reader links; preserve original editions'
+          git push origin HEAD:refs/heads/editorial/storytelling-edisi-lanjutan
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-review-evidence
+          path: |
+            edisi-pengembangan/
+            qa-public-*.png
+            storytelling-preview/report.json
+            storytelling-preview/chapter-audit.json
+            storytelling-preview/exercise-qa.json
+          if-no-files-found: ignore
+          retention-days: 14

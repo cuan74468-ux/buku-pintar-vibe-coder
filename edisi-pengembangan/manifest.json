@@ -1,0 +1,86 @@
+{
+  "status": "public-review",
+  "date": "2026-11-29",
+  "books": [
+    {
+      "title": "Modal Nekat?",
+      "slug": "modal-nekat",
+      "status": "public-review",
+      "reader": "modal-nekat-revisi-baca.html",
+      "previousReader": "modal-nekat-baca.html",
+      "previousDetail": "modal-nekat.html",
+      "cover": "modal-nekat-cover.jpg",
+      "summary": "Rani, modal kerja, dan pengalaman memulai usaha.",
+      "downloads": {
+        "pdf": "edisi-pengembangan/modal-nekat.pdf",
+        "epub": "edisi-pengembangan/modal-nekat.epub"
+      },
+      "pages": 42,
+      "metadata_entries_changed": [
+        "EPUB/content.opf",
+        "EPUB/text/title_page.xhtml"
+      ],
+      "sha256": {
+        "epub": "ac1e49523a317a93670b0e7e3a1f33fb2063afd65774e9cfb9cdc02e46384298",
+        "pdf": "01e53847c9e50b96f64200ea73b3377ba73c47c7294beb575659165c57cb56d6"
+      }
+    },
+    {
+      "title": "Tekor",
+      "slug": "tekor",
+      "status": "public-review",
+      "reader": "tekor-revisi-baca.html",
+      "previousReader": "tekor-baca.html",
+      "previousDetail": "tekor.html",
+      "cover": "tekor-cover.jpg",
+      "summary": "Warung Sore, rekonsiliasi stok dan kas, serta sistem kerja.",
+      "downloads": {
+        "pdf": "edisi-pengembangan/tekor.pdf",
+        "epub": "edisi-pengembangan/tekor.epub"
+      },
+      "pages": 44,
+      "metadata_entries_changed": [
+        "EPUB/content.opf",
+        "EPUB/text/title_page.xhtml"
+      ],
+      "sha256": {
+        "epub": "ce48737c2f840b563ed0a6e36579d22271b404d10b15ac81659c836222f529b2",
+        "pdf": "89f6bf2a61e7d543e25a4a9cebe06a6d71af9e3e786fe2ab17483392db1bbd81"
+      }
+    },
+    {
+      "title": "Dapur Vibe Coder",
+      "slug": "dapur-vibe-coder",
+      "status": "public-review",
+      "reader": "dapur-vibe-coder-revisi-baca.html",
+      "previousReader": "baca.html",
+      "previousDetail": "buku-pintar-vibe-coder-edisi-1.html",
+      "cover": "assets/web/cover.webp",
+      "summary": "Perjalanan pengusaha kuliner, latihan aplikasi dan integritas data.",
+      "downloads": {
+        "pdf": "edisi-pengembangan/Dapur_Vibe_Coder.pdf",
+        "epub": "edisi-pengembangan/Dapur_Vibe_Coder.epub"
+      },
+      "pages": 96,
+      "metadata_entries_changed": [
+        "EPUB/content.opf",
+        "EPUB/text/title_page.xhtml"
+      ],
+      "sha256": {
+        "epub": "c648bc9ffb4e42385725b9709b5302140d9f1f411849ad590b21fec80bc6c2f7",
+        "pdf": "28ab08147d551026fa31f0f8aa8af9b0f22b88ba204566382b3a2ed5471ce7bb"
+      }
+    }
+  ],
+  "protected_original_sha256": {
+    "Dapur_Vibe_Coder.pdf": "fb3d9242bc6ab3e44e208d946e2c78d36741a787595b0d13df849b37a1b78c67",
+    "Dapur_Vibe_Coder.epub": "69b2bf406bc77c9153a9ad10a514de83c363860a32d1771c27dad78ce4c2ca71",
+    "Buku_Pintar_Vibe_Coder_Edisi1.pdf": "fb3d9242bc6ab3e44e208d946e2c78d36741a787595b0d13df849b37a1b78c67",
+    "Buku_Pintar_Vibe_Coder_Edisi1.epub": "69b2bf406bc77c9153a9ad10a514de83c363860a32d1771c27dad78ce4c2ca71",
+    "assets/web/reader-content.zip": "13e2cc1518290a946fcc257c7287250606a07dce9a5cb600dc8f67ce8feef1b6",
+    "modal-nekat.pdf": "53fbe37152b3036b511830bfa439864f5464ea2b2bafc6d894710c15c9220f21",
+    "modal-nekat.epub": "64365649aa22850841fa3a4ce5bc60c2599a4ca094fc4c0831228a1ed21a0ce5",
+    "tekor.pdf": "5c6c8f29b6d057528a713d39d3bf3003528295a424a6a6416d895662b2bce9c9",
+    "tekor.epub": "af163b12299199ebf2ec5db86ea11f839379b81fd96592d7042b8f8e6847f010"
+  }
+}

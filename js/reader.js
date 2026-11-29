@@ -4,6 +4,9 @@
 const $=id=>document.getElementById(id), content=$('readerContent'), toc=$('readerToc'), select=$('chapterSelect'), search=$('readerSearch'), results=$('searchResults');
 const decoder=new TextDecoder('utf-8'), parser=new DOMParser();
 const sources=Object.freeze({
+ "modal-nekat-revisi":{"title": "Modal Nekat?", "epub": "edisi-pengembangan/modal-nekat.epub", "pdf": "edisi-pengembangan/modal-nekat.pdf", "cover": "modal-nekat-cover.jpg", "coverPath": "EPUB/media/modal-nekat-cover.jpg"},
+ "tekor-revisi":{"title": "Tekor", "epub": "edisi-pengembangan/tekor.epub", "pdf": "edisi-pengembangan/tekor.pdf", "cover": "tekor-cover.jpg", "coverPath": "EPUB/media/tekor-cover.jpg"},
+ "dapur-vibe-coder-revisi":{"title": "Dapur Vibe Coder", "epub": "edisi-pengembangan/Dapur_Vibe_Coder.epub", "pdf": "edisi-pengembangan/Dapur_Vibe_Coder.pdf", "cover": "assets/web/cover.webp", "coverPath": "EPUB/media/cover.jpg"},
  'modal-nekat':{title:'Modal Nekat?',epub:'modal-nekat.epub',pdf:'modal-nekat.pdf',cover:'modal-nekat-cover.jpg',coverPath:'EPUB/media/modal-nekat-cover.jpg'},
  tekor:{title:'Tekor',epub:'tekor.epub',pdf:'tekor.pdf',cover:'tekor-cover.jpg',coverPath:'EPUB/media/tekor-cover.jpg'}
 });
