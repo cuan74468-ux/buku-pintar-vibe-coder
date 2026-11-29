@@ -29,3 +29,5 @@
 #booksGrid .book-links .primary,#booksGrid .book-links .text-link{grid-column:1/-1}
 @media(max-width:800px){#booksGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){#booksGrid{gap:10px}#booksGrid .library-book{padding:10px;gap:9px}#booksGrid .library-cover img{height:170px}#booksGrid .library-book-content h3{font-size:17px}#booksGrid .book-category{font-size:10px}#booksGrid .book-links>a{padding:7px 5px;font-size:12px}#booksGrid .book-byline{font-size:11px}#booksGrid .library-book-content p{font-size:12px}.main-nav{gap:15px}}
+
+.registration-grid{grid-template-columns:minmax(0,680px)}.registration-grid .resource{min-height:0}.registration-grid .resource h3{font-size:17px}.registration-grid .resource p{font-size:14px;line-height:1.6}

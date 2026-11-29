@@ -5,7 +5,7 @@ const labels={'class-registration':'Pendaftaran',course:'Kelas',video:'Video',te
 function safeUrl(v){
  if(typeof v!=='string'||!v||/[\\\s<>]/.test(v))return '';
  if(/^(?!\/)(?!.*(?:^|\/)\.\.(?:\/|$))[A-Za-z0-9._/-]+$/.test(v)&&!v.includes('//'))return v;
- try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password&&['docs.google.com','classroom.google.com','youtube.com','www.youtube.com','youtu.be','drive.google.com','cuan74468-ux.github.io'].includes(u.hostname)?u.href:''}catch{return ''}
+ try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password&&['docs.google.com','youtube.com','www.youtube.com','youtu.be','drive.google.com','cuan74468-ux.github.io'].includes(u.hostname)?u.href:''}catch{return ''}
 }
 function node(tag,text,cls){const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;}
 fetch('data/resources.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('resources');return r.json()}).then(data=>{
