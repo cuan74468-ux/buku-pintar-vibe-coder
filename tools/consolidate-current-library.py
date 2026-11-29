@@ -99,6 +99,8 @@ for item in catalog['books']:
 s,n=re.subn(r'(<div class="books-grid" id="booksGrid" aria-live="polite">).*?(</div><p id="catalogError")',lambda m:m[1]+''.join(cards)+m[2],s,count=1,flags=re.S);assert n==1
 s=once(s,'<div class="catalog-toolbar"','<nav class="collection-nav" aria-label="Jenis koleksi"><a href="#katalog" aria-current="page">eBook</a><a href="#chapter-1">Kelas &amp; video</a></nav><div class="catalog-toolbar"')
 s=s.replace('Belajar · Chapter 1','Ruang belajar').replace('Ikuti materi dasar bersama komunitas. Gratis Rp0, tanpa wajib menjadi member berbayar.','Mulai dari materi dasar Ngulik Digital Chapter 1. Pilih video pembelajaran atau bergabung ke kelas Google Classroom; akses kelas memerlukan akun Google.').replace('Daftar Chapter 1','Daftar kelas').replace('Playlist pembelajaran','Video pembelajaran')
+s=once(s,'<div class="education-grid">','<div class="education-grid" id="resourcesGrid">')
+s=once(s,'</head>','<script defer src="js/resources.js?v=20261129"></script></head>')
 write('index.html',s)
 s=read('js/library.js').replace("body.append(node('span','book-category',book.category));","body.append(node('span','book-category','eBook · '+book.category));").replace("body.append(h3,node('p','',book.subtitle));","body.append(h3,node('p','',book.subtitle)); if(book.summary)body.append(node('p','',book.summary));").replace("'Oleh '+book.author+' · '+niceDate(book.publishedAt)","book.author+' · '+(book.pages?book.pages+' halaman':niceDate(book.publishedAt))")
 write('js/library.js',s)
