@@ -238,7 +238,7 @@ def pdf_audit(corpora):
         for item in corpora[b]['blocks']: bb[item['text']].append(item['page'])
         same=[]
         for t in sorted(aa.keys()&bb.keys()):
-            same.append({'text':t,'a_pages':aa[t],'b_pages':bb[t],'metadata_or_page_number':t in META or bool(re.fullmatch(r'\d+|Halaman \d+|Daftar Isi|Daftar isi|Noferi(?: \(Ferry\))? · Linggau AI Studio(?: \d+)?|(?:\.\s*)+\d+',t))})
+            same.append({'text':t,'a_pages':aa[t],'b_pages':bb[t],'metadata_or_page_number':t in META or t=='Noferi (Ferry) Lubuklinggau, Sumatera Selatan' or bool(re.fullmatch(r'\d+|Halaman \d+|Daftar Isi|Daftar isi|Noferi(?: \(Ferry\))? · Linggau AI Studio(?: \d+)?|(?:\.\s*)+\d+',t))})
         rows.append({'pair':[a,b],'blocks':[len(corpora[a]['blocks']),len(corpora[b]['blocks'])],'matches':same,'matching_pairs':sum(len(x['a_pages'])*len(x['b_pages']) for x in same)})
     return rows
 def main():
