@@ -721,7 +721,7 @@
           "b_pages": [
             2
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 10",
@@ -731,7 +731,7 @@
           "b_pages": [
             10
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 11",
@@ -741,7 +741,7 @@
           "b_pages": [
             11
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 12",
@@ -751,7 +751,7 @@
           "b_pages": [
             12
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 13",
@@ -761,7 +761,7 @@
           "b_pages": [
             13
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 14",
@@ -771,7 +771,7 @@
           "b_pages": [
             14
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 15",
@@ -781,7 +781,7 @@
           "b_pages": [
             15
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 16",
@@ -791,7 +791,7 @@
           "b_pages": [
             16
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 17",
@@ -801,7 +801,7 @@
           "b_pages": [
             17
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 18",
@@ -811,7 +811,7 @@
           "b_pages": [
             18
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 2",
@@ -821,7 +821,7 @@
           "b_pages": [
             2
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 3",
@@ -831,7 +831,7 @@
           "b_pages": [
             3
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 4",
@@ -841,7 +841,7 @@
           "b_pages": [
             4
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 5",
@@ -851,7 +851,7 @@
           "b_pages": [
             5
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 6",
@@ -861,7 +861,7 @@
           "b_pages": [
             6
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 7",
@@ -871,7 +871,7 @@
           "b_pages": [
             7
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 8",
@@ -881,7 +881,7 @@
           "b_pages": [
             8
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 9",
@@ -891,7 +891,7 @@
           "b_pages": [
             9
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Rujukan dan catatan bacaan",
@@ -1039,6 +1039,8 @@
       "edited_pages": [
         2,
         3,
+        11,
+        12,
         17,
         18
       ],
@@ -1056,12 +1058,14 @@
         "Rujukan dan catatan bacaan": 2,
         "Rujukan ini merupakan titik awal untuk memeriksa informasi, bukan pengganti penjelasan instansi yang berwenang. Peraturan dan tarif dapat berubah. Rujukan diperiksa pada 28 November 2026.": 1,
         "Bahan cerita: naskah tahun 2023, arsip sejarah keluarga, Buku Saku Bakso Len (2020), SOP Cabang Curup, dan dokumentasi E-Katalog Bakso Len 1. Saya juga belajar dari materi webinar kuliner Danis Puntoadi (2020).": 1,
-        "Seluruh contoh angka dalam buku ini merupakan ilustrasi pembelajaran, bukan laporan keuangan Bakso Len.": 1
+        "Seluruh contoh angka dalam buku ini merupakan ilustrasi pembelajaran, bukan laporan keuangan Bakso Len.": 1,
+        "Dengan 25 hari buka dan biaya tetap Rp4.000.000, mari bandingkan tiga kemungkinan. Jika rata-rata 12 porsi terjual per hari, jumlahnya 300 porsi; kontribusi Rp2.400.000 dan hasil operasi ilustratif minus Rp1.600.000. Pada 20 porsi sehari, jumlahnya 500 porsi dan hasilnya impas. Pada 28 porsi sehari, jumlahnya 700 porsi dan hasil operasi Rp1.600.000. Angka tersebut belum memperhitungkan pos yang tidak masuk model, misalnya pajak atau biaya pendanaan. Jika memakai pinjaman, cek juga kapan cicilan pokok harus dibayar. Jangan sampai kita merasa aman karena angka di kertas terlihat cantik, padahal saldo rekening punya pendapat lain, wkwkwk.": 1,
+        "Uji konten sederhana, misalnya satu foto menu, video proses yang aman ditampilkan, atau cerita singkat tentang produk. Ukur pesan masuk, pesanan yang benar-benar dibayar dan pembelian ulang. Jumlah suka bukan laporan laba rugi, wkwkwk.": 1
       },
       "sha256_before": "cf00447e3ba9f5c8d4ec1c4308cb8625ef0c3f983d06c44c7aaf5bcf152b9b06",
-      "sha256_after": "52d35e96a29d6f36a209aee9cabd7df1e94d39bf2772f001a52c9662f0d91a10",
+      "sha256_after": "53fbe37152b3036b511830bfa439864f5464ea2b2bafc6d894710c15c9220f21",
       "epub_sha256_before": "0428c4f5762f9a3c5913a2c7cec1d737d9de58c8b079f5c0f866fe241206c9b3",
-      "epub_sha256_after": "f1ac09afe1f05aacc0b8dd83032a282483005b29eddc60cf1f4fe4c06be81fe4"
+      "epub_sha256_after": "64365649aa22850841fa3a4ce5bc60c2599a4ca094fc4c0831228a1ed21a0ce5"
     },
     "tekor": {
       "pages": 19,
@@ -1088,7 +1092,7 @@
         "Seluruh contoh angka dalam buku ini merupakan ilustrasi pembelajaran, bukan laporan keuangan Bakso Len.": 1
       },
       "sha256_before": "c202fb02ac774a86034a37b2a9ab7bf9bfa021fbef24c0a729be73b0a140d64a",
-      "sha256_after": "fa9ea10f76fe70281f7f5df323e84eab40ae7b3f79e2c8323b42b9226934f0df",
+      "sha256_after": "5c6c8f29b6d057528a713d39d3bf3003528295a424a6a6416d895662b2bce9c9",
       "epub_sha256_before": "aa457a008e35496e8688a5c197a879eedadaa8c32ba55f60979c279f0ebfedf1",
       "epub_sha256_after": "af163b12299199ebf2ec5db86ea11f839379b81fd96592d7042b8f8e6847f010"
     }
@@ -1376,8 +1380,8 @@
         "tekor"
       ],
       "blocks": [
-        165,
-        192
+        164,
+        191
       ],
       "matches": [
         {
@@ -1388,7 +1392,7 @@
           "b_pages": [
             2
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Daftar isi",
@@ -1401,17 +1405,7 @@
           "metadata_or_page_number": true
         },
         {
-          "text": "Lubuklinggau, Sumatera Selatan",
-          "a_pages": [
-            3
-          ],
-          "b_pages": [
-            3
-          ],
-          "metadata_or_page_number": true
-        },
-        {
-          "text": "Noferi (Ferry)",
+          "text": "Noferi (Ferry) Lubuklinggau, Sumatera Selatan",
           "a_pages": [
             3
           ],
@@ -1428,7 +1422,7 @@
           "b_pages": [
             2
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 10",
@@ -1438,7 +1432,7 @@
           "b_pages": [
             10
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 11",
@@ -1448,7 +1442,7 @@
           "b_pages": [
             11
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 12",
@@ -1458,7 +1452,7 @@
           "b_pages": [
             12
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 13",
@@ -1468,7 +1462,7 @@
           "b_pages": [
             13
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 14",
@@ -1478,7 +1472,7 @@
           "b_pages": [
             14
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 15",
@@ -1488,7 +1482,7 @@
           "b_pages": [
             15
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 16",
@@ -1498,7 +1492,7 @@
           "b_pages": [
             16
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 17",
@@ -1508,7 +1502,7 @@
           "b_pages": [
             17
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 18",
@@ -1518,7 +1512,7 @@
           "b_pages": [
             18
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 2",
@@ -1528,7 +1522,7 @@
           "b_pages": [
             2
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 3",
@@ -1538,7 +1532,7 @@
           "b_pages": [
             3
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 4",
@@ -1548,7 +1542,7 @@
           "b_pages": [
             4
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 5",
@@ -1558,7 +1552,7 @@
           "b_pages": [
             5
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 6",
@@ -1568,7 +1562,7 @@
           "b_pages": [
             6
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 7",
@@ -1578,7 +1572,7 @@
           "b_pages": [
             7
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 8",
@@ -1588,7 +1582,7 @@
           "b_pages": [
             8
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         },
         {
           "text": "Noferi · Linggau AI Studio 9",
@@ -1598,10 +1592,10 @@
           "b_pages": [
             9
           ],
-          "metadata_or_page_number": false
+          "metadata_or_page_number": true
         }
       ],
-      "matching_pairs": 22
+      "matching_pairs": 21
     },
     {
       "pair": [
@@ -1609,7 +1603,7 @@
         "Dapur_Vibe_Coder"
       ],
       "blocks": [
-        165,
+        164,
         1375
       ],
       "matches": [
@@ -1632,7 +1626,7 @@
         "Dapur_Vibe_Coder"
       ],
       "blocks": [
-        192,
+        191,
         1375
       ],
       "matches": [
@@ -1651,20 +1645,7 @@
     }
   ],
   "informal_language_outside_intro": {
-    "modal-nekat": [
-      {
-        "part": 10,
-        "blocks": [
-          "Dengan 25 hari buka dan biaya tetap Rp4.000.000, mari bandingkan tiga kemungkinan. Jika rata-rata 12 porsi terjual per hari, jumlahnya 300 porsi; kontribusi Rp2.400.000 dan hasil operasi ilustratif minus Rp1.600.000. Pada 20 porsi sehari, jumlahnya 500 porsi dan hasilnya impas. Pada 28 porsi sehari, jumlahnya 700 porsi dan hasil operasi Rp1.600.000. Angka tersebut belum memperhitungkan pos yang tidak masuk model, misalnya pajak atau biaya pendanaan. Jika memakai pinjaman, cek juga kapan cicilan pokok harus dibayar. Jangan sampai kita merasa aman karena angka di kertas terlihat cantik, padahal saldo rekening punya pendapat lain, wkwkwk."
-        ]
-      },
-      {
-        "part": 12,
-        "blocks": [
-          "Uji konten sederhana, misalnya satu foto menu, video proses yang aman ditampilkan, atau cerita singkat tentang produk. Ukur pesan masuk, pesanan yang benar-benar dibayar dan pembelian ulang. Jumlah suka bukan laporan laba rugi, wkwkwk."
-        ]
-      }
-    ],
+    "modal-nekat": [],
     "tekor": []
   },
   "status": "PASS"
