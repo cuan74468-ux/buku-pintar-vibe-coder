@@ -66,10 +66,10 @@ STYLE="""
 @page { size: A5; margin: 18mm 15mm 17mm; @top-center { content: 'NASKAH KERJA — BELUM TERBIT'; font-family: 'DejaVu Sans'; font-size: 7pt; color: #666 } @bottom-center { content: counter(page); font-size: 8pt; color: #555 } }
 @page cover { margin: 0; @top-center { content: none } @bottom-center { content: none } }
 html { font-family: 'DejaVu Serif', serif; font-size: 10pt; line-height: 1.55; color: #242424; }
-body { margin: 0; } section.part { break-before: page; } section.part:first-child { break-before: auto; }
+body { margin: 0; } section.part { margin-top: 16pt; } section.part.fresh { break-before: page; margin-top: 0; } section.part:first-child { break-before: auto; margin-top: 0; } section.part:not(.fresh) > h1 { border-top: 0.6pt solid #999; padding-top: 12pt; }
 section.cover { page: cover; margin: 0; } section.cover img, section.cover svg { display: block; width: 148mm; max-height: 210mm; object-fit: contain; }
 h1,h2,h3,h4 { font-family: 'DejaVu Sans', sans-serif; line-height: 1.25; break-after: avoid; }
-h1 { font-size: 19pt; margin: 0 0 11pt; } h2 { font-size: 13pt; margin-top: 14pt; }
+h1 { font-size: 19pt; margin: 0 0 11pt; } h2 { font-size: 13pt; margin-top: 14pt; } h2.case-heading { font-size: 12pt; border-left: 2pt solid #777; padding-left: 7pt; margin-top: 16pt; }
 h3 { font-size: 11pt; } p { margin: 0 0 7pt; orphans: 3; widows: 3; }
 img,svg { max-width: 100%; height: auto; } figure { margin: 8pt 0; break-inside: avoid; }
 figcaption { font-size: 8pt; color: #555; }
@@ -104,7 +104,9 @@ def proof(epub, pdf):
                         if resolved.exists(): el.set(attr,resolved.resolve().as_uri()+('#'+fragment if sep else ''))
             E.cleanup_namespaces(body)
             inner=(body.text or '')+''.join(E.tostring(n,encoding='unicode',method='html') for n in body)
-            chunks.append('<section id="'+anchor_map[path]+'" class="part'+(' cover' if i==1 else '')+'">'+inner+'</section>')
+            # Start front matter, major parts and appendices on new pages; flow short chapters.
+            fresh = i<=5 or (epub.name.startswith('Dapur_') and i in (6,11,16,22,27,31,33)) or (epub.name.startswith('modal-') and i in (6,15,17)) or (epub.name.startswith('tekor') and i in (6,17,18,20))
+            chunks.append('<section id="'+anchor_map[path]+'" class="part'+(' fresh' if fresh else '')+(' cover' if i==1 else '')+'">'+inner+'</section>')
         HTML(string='<!doctype html><html lang="id"><meta charset="utf-8"><body>'+''.join(chunks)+'</body></html>',base_url=str(td),url_fetcher=offline_fetch).write_pdf(pdf,stylesheets=[CSS(string=STYLE)])
 report={'baseline':BASE,'scope':'candidate only; no live or released assets changed','books':{}}
 for name,patches in PLAN.items():
@@ -153,11 +155,13 @@ for name,patches in PLAN.items():
                 pre.replace(code,new_code)
                 code_changes.append((pre,code,new_code))
             additions=[]
+            flow_after_original = (name,part) in {('modal-nekat','8'),('tekor','9'),('tekor','10'),('tekor','11')}
+            tail_anchor=ps[-1]
             for mode,text in patch.items():
                 assert text.strip() and text not in norm(tree), (name,part,mode)
                 if mode=='start': anchor=ps[0]; side=0
-                elif mode=='end': anchor=ps[-1]; side=1
-                elif mode.startswith(('enrichment_','author_')) or mode=='case': anchor=ps[-1]; side=0
+                elif mode=='end': anchor=tail_anchor if flow_after_original else ps[-1]; side=1
+                elif mode.startswith(('enrichment_','author_')) or mode=='case': anchor=tail_anchor if flow_after_original else ps[-1]; side=1 if flow_after_original else 0
                 elif mode=='before_last':
                     # Existing owner-approved forewords and signature remain untouched.
                     anchor=next((p for p in ps if norm(p).startswith('Noferi (Ferry)')),ps[-1])
@@ -166,9 +170,11 @@ for name,patches in PLAN.items():
                 p=para(text,anchor); parent=anchor.getparent()
                 if text in ('Menghitung modal yang tidak tercantum dalam rekening','Uji apakah warung dapat berjalan tanpa instruksi terus-menerus','Mengikuti perjalanan bakso sampai menjadi penerimaan','Dari cerewet menjadi pengelola proses','Mengapa data real-time belum tentu benar','Biaya yang menentukan apakah aplikasi terus dipakai','Biaya dan kepemilikan setelah rilis','Serah terima kepada klien — rancangan, bukan klaim pengalaman','Register bukti dan keterbatasan pengalaman'): p.tag='{'+X+'}h2'
                 if mode=='case':
-                    h=E.Element('{'+X+'}h2'); h.text={'modal-nekat':'Catatan Rani','tekor':'Warung Sore','Dapur_Vibe_Coder':'Jejak proyek katalog'}[name]
+                    h=E.Element('{'+X+'}h2',attrib={'class':'case-heading'}); h.text={'modal-nekat':'Catatan Rani','tekor':'Warung Sore','Dapur_Vibe_Coder':'Jejak proyek katalog'}[name]
                     parent.insert(parent.index(anchor)+side,h); additions.append(h)
+                    if flow_after_original: anchor=h; side=1
                 parent.insert(parent.index(anchor)+side,p); additions.append(p)
+                if flow_after_original and mode!='start': tail_anchor=p
             data=E.tostring(tree,encoding='utf-8',xml_declaration=True)
             check=E.fromstring(data)
             for p in additions: p.getparent().remove(p)
