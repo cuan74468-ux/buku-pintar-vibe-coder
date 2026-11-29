@@ -140,6 +140,14 @@ def patch_pdf(src,dst,pairs,slug):
                 box=fitz.Rect(item['box'])
                 # Preserve a small margin at baseline and avoid overlap with any remaining original words.
                 box.y1+=2
+                # Allow the replacement to use unused horizontal space, not neighbouring text.
+                limit=p.rect.width-max(24, item['box'].x0)
+                limit=max(box.x1,limit)
+                occupied=[fitz.Rect(w[:4]) for w in p.get_text('words')]
+                occupied += [other['box'] for other in records if other is not item]
+                for wr in occupied:
+                    if wr.x0>=box.x1-0.1 and wr.y0<box.y1 and wr.y1>box.y0: limit=min(limit,wr.x0-2)
+                box.x1=max(box.x1,limit)
                 for w in p.get_text('words'):
                     wr=fitz.Rect(w[:4])
                     if wr.intersects(box) and (wr&box).get_area()>0.5:
@@ -156,6 +164,16 @@ def patch_pdf(src,dst,pairs,slug):
                 fontname='Editorial'+str(idx)+str(records.index(item))
                 color=tuple(((item['color']>>shift)&255)/255 for shift in (16,8,0))
                 size=item['size']
+                # Single-line headings retain their original baseline; use spare line width.
+                if len(item['rects'])==1:
+                    f=fitz.Font(fontfile=str(fontfile))
+                    floor=min(size,max(9,size*.75))
+                    while size>=floor-0.001 and f.text_length(item['new'],fontsize=size)>box.width:
+                        size-=.25
+                    if size<floor-0.001: raise AssertionError(f'{slug} page {idx+1}: heading does not fit: {item["new"][:60]}')
+                    origin=fitz.Point(box.x0,item['box'].y0+item['size']*.85)
+                    p.insert_text(origin,item['new'],fontname=fontname,fontfile=str(fontfile),fontsize=size,color=color)
+                    continue
                 # Avoid shrinking body below 9 pt or losing more than 25% of original type size.
                 floor=min(size,max(9,size*.75))
                 while size>=floor-0.001:
