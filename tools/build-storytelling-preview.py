@@ -12,6 +12,22 @@ for extra_file in ('developmental-culinary-20261129.json','developmental-dapur-2
             prior=PLAN.setdefault(book,{}).get(part,{})
             # Put substantive paragraphs before the storytelling closing bridge.
             PLAN[book][part]={**{k:v for k,v in prior.items() if k!='end'},**{'enrichment_'+str(i):p for i,p in enumerate(content.split('\n\n')) if p.strip()},**({'end':prior['end']} if 'end' in prior else {})}
+cases=json.loads((ROOT/'docs/editorial/continuous-cases-20261129.json').read_text())
+for book,parts in cases.items():
+    for part,content in parts.items():
+        prior=PLAN[book][part]
+        PLAN[book][part]={**{k:v for k,v in prior.items() if k!='end'},'case':content,**({'end':prior['end']} if 'end' in prior else {})}
+# Validate the worked arithmetic; do not mistake checks for external validation.
+assert 12000000-4000000-2000000-1000000==5000000
+assert 5000000/1250000==4 and 3000000/1250000==2.4
+assert 4000000/8000==500 and 500/25==20
+assert 12*25*8000-4000000==-1600000 and 24*25*8000-4000000==800000
+assert 2000000/8000==250 and 30*8000-300000==-60000
+assert 500*(20000-12000)-3800000==200000
+assert 30*8000-175000==65000 and 1400000-900000-700000-300000==-500000
+assert (6+14-5-14.5)*70000==35000
+assert 500*7000-3800000==-300000 and 17*6000>=50*2000>16*6000
+assert 2*12000+15000==39000
 X='http://www.w3.org/1999/xhtml'
 NS={'c':'urn:oasis:names:tc:opendocument:xmlns:container','o':'http://www.idpf.org/2007/opf'}
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -32,8 +48,8 @@ def offline_fetch(url):
     if url.startswith(('file:','data:')): return default_url_fetcher(url)
     raise ValueError('External resource blocked in proof PDF')
 STYLE="""
-@page { size: A5; margin: 16mm 15mm 17mm; @bottom-center { content: counter(page); font-size: 8pt; color: #555 } }
-@page cover { margin: 0; @bottom-center { content: none } }
+@page { size: A5; margin: 18mm 15mm 17mm; @top-center { content: 'NASKAH KERJA — BELUM TERBIT'; font-family: 'DejaVu Sans'; font-size: 7pt; color: #666 } @bottom-center { content: counter(page); font-size: 8pt; color: #555 } }
+@page cover { margin: 0; @top-center { content: none } @bottom-center { content: none } }
 html { font-family: 'DejaVu Serif', serif; font-size: 10pt; line-height: 1.55; color: #242424; }
 body { margin: 0; } section.part { break-before: page; } section.part:first-child { break-before: auto; }
 section.cover { page: cover; margin: 0; } section.cover img, section.cover svg { display: block; width: 148mm; max-height: 210mm; object-fit: contain; }
@@ -51,21 +67,29 @@ a { color: #333; overflow-wrap: anywhere; } li { margin: 0 0 4pt; } blockquote {
 def proof(epub, pdf):
     with tempfile.TemporaryDirectory() as td, zipfile.ZipFile(epub) as z:
         td=pathlib.Path(td); z.extractall(td); chunks=[]
-        for i,path in enumerate(spine(z),1):
+        paths=spine(z); anchor_map={p:'part-'+str(i) for i,p in enumerate(paths,1)}
+        for i,path in enumerate(paths,1):
             tree=E.fromstring(z.read(path)); body=copy.deepcopy(body_of(tree))
             # Preserve code, tables, images, link text and captions. Proof styling intentionally reflows.
             for el in body.iter():
                 if not isinstance(el.tag,str): continue
                 if el.tag.startswith('{'+X+'}'): el.tag=E.QName(el).localname
+                if el.get('id'): el.set('id',anchor_map[path]+'-'+el.get('id'))
                 for attr in ['src','href','{http://www.w3.org/1999/xlink}href']:
                     v=el.get(attr)
+                    if attr=='href' and v and not re.match(r'^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|//)',v):
+                        f,sep,fragment=v.partition('#')
+                        dest=posixpath.normpath(posixpath.join(posixpath.dirname(path),f)) if f else path
+                        if dest in anchor_map:
+                            el.set(attr,'#'+anchor_map[dest]+('-'+fragment if fragment else ''))
+                            continue
                     if v and not re.match(r'^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|#|//)',v):
                         f,sep,fragment=v.partition('#')
                         resolved=(td/path).parent/f
                         if resolved.exists(): el.set(attr,resolved.resolve().as_uri()+('#'+fragment if sep else ''))
             E.cleanup_namespaces(body)
             inner=(body.text or '')+''.join(E.tostring(n,encoding='unicode',method='html') for n in body)
-            chunks.append('<section class="part'+(' cover' if i==1 else '')+'">'+inner+'</section>')
+            chunks.append('<section id="'+anchor_map[path]+'" class="part'+(' cover' if i==1 else '')+'">'+inner+'</section>')
         HTML(string='<!doctype html><html lang="id"><meta charset="utf-8"><body>'+''.join(chunks)+'</body></html>',base_url=str(td),url_fetcher=offline_fetch).write_pdf(pdf,stylesheets=[CSS(string=STYLE)])
 report={'baseline':BASE,'scope':'candidate only; no live or released assets changed','books':{}}
 for name,patches in PLAN.items():
@@ -81,7 +105,7 @@ for name,patches in PLAN.items():
                 assert text.strip() and text not in norm(tree), (name,part,mode)
                 if mode=='start': anchor=ps[0]; side=0
                 elif mode=='end': anchor=ps[-1]; side=1
-                elif mode.startswith('enrichment_'): anchor=ps[-1]; side=0
+                elif mode.startswith('enrichment_') or mode=='case': anchor=ps[-1]; side=0
                 elif mode=='before_last':
                     # Existing owner-approved forewords and signature remain untouched.
                     anchor=next((p for p in ps if norm(p).startswith('Noferi (Ferry)')),ps[-1])
@@ -97,7 +121,7 @@ for name,patches in PLAN.items():
             assert all(norm(p) in norm(check) for p in additions), (name,part,'addition missing')
             changed[path]=data
             heading=check.xpath('//*[local-name()="h1" or local-name()="h2"]')
-            rows.append({'part':int(part),'title':norm(heading[0]) if heading else path,'added_passages':len(additions),'words_added':sum(len(t.split()) for t in patch.values()),'developmental_words':sum(len(t.split()) for k,t in patch.items() if k.startswith('enrichment_')),'original_content_preserved':True})
+            rows.append({'part':int(part),'title':norm(heading[0]) if heading else path,'added_passages':len(additions),'words_added':sum(len(t.split()) for t in patch.values()),'case_words':sum(len(t.split()) for k,t in patch.items() if k=='case'),'developmental_words':sum(len(t.split()) for k,t in patch.items() if k.startswith('enrichment_')),'original_content_preserved':True})
         with zipfile.ZipFile(target,'w') as w:
             for info in z.infolist(): w.writestr(copy.copy(info),changed.get(info.filename,z.read(info.filename)))
         with zipfile.ZipFile(target) as w:
@@ -108,13 +132,16 @@ for name,patches in PLAN.items():
     pdf=OUT/(name+'-storytelling-proof.pdf'); proof(target,pdf)
     import fitz
     with fitz.open(pdf) as d:
-        text=' '.join(' '.join(p.get_text().split()) for p in d)
+        text=' '.join(' '.join(b[4].split()) for p in d for b in p.get_text('blocks') if b[6]==0 and b[1]>35 and b[3]<p.rect.height-28)
         # Check every added passage with whitespace normalization and PDF line-break tolerance.
         compact=lambda s: re.sub(r'\s+','',s).replace('\u00ad','')
         missing=[(k,mode) for k,patch in patches.items() for mode,t in patch.items() if compact(t) not in compact(text)]
         # Per-page running footer can interrupt long passages; report rather than claim exact PDF parity.
         pages=len(d)
-    report['books'][name]={'source_sha256':sha(src),'candidate_sha256':sha(target),'spine_parts':len(paths),'edited_parts':len(rows),'added_passages':sum(x['added_passages'] for x in rows),'words_added':sum(x['words_added'] for x in rows),'developmental_words':sum(x['developmental_words'] for x in rows),'proof_pdf_pages':pages,'proof_pdf_passages_needing_manual_check':missing,'parts':rows}
+        links=sum(len([link for link in p.get_links() if link.get('kind')==fitz.LINK_GOTO]) for p in d)
+        assert links>0, (name,'no internal PDF navigation')
+        overflow=[i+1 for i,p in enumerate(d) if any(b[6]==0 and (b[0]<-1 or b[2]>p.rect.width+1 or b[1]<-1 or b[3]>p.rect.height+1) for b in p.get_text('blocks'))]
+    report['books'][name]={'source_sha256':sha(src),'candidate_sha256':sha(target),'spine_parts':len(paths),'edited_parts':len(rows),'added_passages':sum(x['added_passages'] for x in rows),'words_added':sum(x['words_added'] for x in rows),'case_words':sum(x['case_words'] for x in rows),'developmental_words':sum(x['developmental_words'] for x in rows),'proof_pdf_pages':pages,'internal_pdf_links':links,'pdf_text_outside_page':overflow,'proof_pdf_passages_needing_manual_check':missing,'parts':rows}
     print(name,len(paths),len(rows),pages,'proof missing',missing)
 (OUT/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
 print('STORYTELLING_CANDIDATE_EPUB_INTEGRITY_PASS')
