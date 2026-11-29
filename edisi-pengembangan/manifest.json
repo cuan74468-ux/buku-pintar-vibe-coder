@@ -1,14 +1,12 @@
 {
-  "status": "public-review",
+  "status": "published",
   "date": "2026-11-29",
   "books": [
     {
       "title": "Modal Nekat?",
       "slug": "modal-nekat",
-      "status": "public-review",
-      "reader": "modal-nekat-revisi-baca.html",
-      "previousReader": "modal-nekat-baca.html",
-      "previousDetail": "modal-nekat.html",
+      "status": "published",
+      "reader": "modal-nekat-baca.html",
       "cover": "modal-nekat-cover.jpg",
       "summary": "Rani, modal kerja, dan pengalaman memulai usaha.",
       "downloads": {
@@ -21,17 +19,15 @@
         "EPUB/text/title_page.xhtml"
       ],
       "sha256": {
-        "epub": "ac1e49523a317a93670b0e7e3a1f33fb2063afd65774e9cfb9cdc02e46384298",
-        "pdf": "01e53847c9e50b96f64200ea73b3377ba73c47c7294beb575659165c57cb56d6"
+        "pdf": "6c8dac35b6820e26982a957ad665b351afe4784934bbc483eeef68f05d35ad6a",
+        "epub": "9421a70081bc8adf63f47cd0db73140eaa272918030bfb610382d68815eb20de"
       }
     },
     {
       "title": "Tekor",
       "slug": "tekor",
-      "status": "public-review",
-      "reader": "tekor-revisi-baca.html",
-      "previousReader": "tekor-baca.html",
-      "previousDetail": "tekor.html",
+      "status": "published",
+      "reader": "tekor-baca.html",
       "cover": "tekor-cover.jpg",
       "summary": "Warung Sore, rekonsiliasi stok dan kas, serta sistem kerja.",
       "downloads": {
@@ -44,17 +40,15 @@
         "EPUB/text/title_page.xhtml"
       ],
       "sha256": {
-        "epub": "ce48737c2f840b563ed0a6e36579d22271b404d10b15ac81659c836222f529b2",
-        "pdf": "89f6bf2a61e7d543e25a4a9cebe06a6d71af9e3e786fe2ab17483392db1bbd81"
+        "pdf": "287a1798010fbd4a891711146e51d2244956be81a83157f2433381524edc8247",
+        "epub": "09722be30a8bded461a900e4d645a12a53900c5d08ea2b31d905bf2766f55298"
       }
     },
     {
       "title": "Dapur Vibe Coder",
       "slug": "dapur-vibe-coder",
-      "status": "public-review",
-      "reader": "dapur-vibe-coder-revisi-baca.html",
-      "previousReader": "baca.html",
-      "previousDetail": "buku-pintar-vibe-coder-edisi-1.html",
+      "status": "published",
+      "reader": "baca.html",
       "cover": "assets/web/cover.webp",
       "summary": "Perjalanan pengusaha kuliner, latihan aplikasi dan integritas data.",
       "downloads": {
@@ -67,8 +61,8 @@
         "EPUB/text/title_page.xhtml"
       ],
       "sha256": {
-        "epub": "c648bc9ffb4e42385725b9709b5302140d9f1f411849ad590b21fec80bc6c2f7",
-        "pdf": "28ab08147d551026fa31f0f8aa8af9b0f22b88ba204566382b3a2ed5471ce7bb"
+        "pdf": "7a87e7b4b53e6a110251dff1547467c35e7283f34acb6f6acf947cba53e1036d",
+        "epub": "9104e6edcc66aaa02400b1ed077f6e6fcde45684771a501ad8b6cf0bdbea38ec"
       }
     }
   ],

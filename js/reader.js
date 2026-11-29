@@ -7,11 +7,11 @@ const sources=Object.freeze({
  "modal-nekat-revisi":{"title": "Modal Nekat?", "epub": "edisi-pengembangan/modal-nekat.epub", "pdf": "edisi-pengembangan/modal-nekat.pdf", "cover": "modal-nekat-cover.jpg", "coverPath": "EPUB/media/modal-nekat-cover.jpg"},
  "tekor-revisi":{"title": "Tekor", "epub": "edisi-pengembangan/tekor.epub", "pdf": "edisi-pengembangan/tekor.pdf", "cover": "tekor-cover.jpg", "coverPath": "EPUB/media/tekor-cover.jpg"},
  "dapur-vibe-coder-revisi":{"title": "Dapur Vibe Coder", "epub": "edisi-pengembangan/Dapur_Vibe_Coder.epub", "pdf": "edisi-pengembangan/Dapur_Vibe_Coder.pdf", "cover": "assets/web/cover.webp", "coverPath": "EPUB/media/cover.jpg"},
- 'modal-nekat':{title:'Modal Nekat?',epub:'modal-nekat.epub',pdf:'modal-nekat.pdf',cover:'modal-nekat-cover.jpg',coverPath:'EPUB/media/modal-nekat-cover.jpg'},
- tekor:{title:'Tekor',epub:'tekor.epub',pdf:'tekor.pdf',cover:'tekor-cover.jpg',coverPath:'EPUB/media/tekor-cover.jpg'}
+ 'modal-nekat':{title:'Modal Nekat?',epub:'edisi-pengembangan/modal-nekat.epub',pdf:'edisi-pengembangan/modal-nekat.pdf',cover:'modal-nekat-cover.jpg',coverPath:'EPUB/media/modal-nekat-cover.jpg'},
+ tekor:{title:'Tekor',epub:'edisi-pengembangan/tekor.epub',pdf:'edisi-pengembangan/tekor.pdf',cover:'tekor-cover.jpg',coverPath:'EPUB/media/tekor-cover.jpg'}
 });
 const key=document.body.dataset.book||'';
-const source=Object.prototype.hasOwnProperty.call(sources,key)?sources[key]:{title:'Dapur Vibe Coder',epub:'Dapur_Vibe_Coder.epub',pdf:'Dapur_Vibe_Coder.pdf',cover:'assets/web/cover.webp',coverPath:'EPUB/media/cover.jpg',optimized:'assets/web/reader-content.zip'};
+const source=Object.prototype.hasOwnProperty.call(sources,key)?sources[key]:{title:'Dapur Vibe Coder',epub:'edisi-pengembangan/Dapur_Vibe_Coder.epub',pdf:'edisi-pengembangan/Dapur_Vibe_Coder.pdf',cover:'assets/web/cover.webp',coverPath:'EPUB/media/cover.jpg'};
 const MAX=8*1024*1024, allowed=new Set('h1 h2 h3 h4 h5 h6 p div section article main aside span strong b em i u s del ins small sub sup br hr ul ol li dl dt dd blockquote pre code table caption thead tbody tfoot tr th td figure figcaption a img'.split(' '));
 const xml=s=>{const d=parser.parseFromString(s,'application/xml');if(d.querySelector('parsererror'))throw Error('Dokumen EPUB tidak valid.');return d;};
 const resolve=(from,href)=>{try{const u=new URL(href,'https://epub.invalid/'+from);if(u.origin!=='https://epub.invalid')return null;const path=decodeURIComponent(u.pathname.slice(1));if(!path||path.includes('..')||path.includes('\\'))return null;return {path,hash:decodeURIComponent(u.hash.slice(1))};}catch{return null;}};

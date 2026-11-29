@@ -1,0 +1,5 @@
+# Pustaka Digital — 29 November 2026
+
+One active edition per title; published original assets are retained as technical archives and historical release URLs. Current cover, PDF, EPUB, canonical reader and RSS refer to the expanded books. The only public entry to Ngulik Digital Chapter 1 is the registration form; Classroom and the course playlist are not rendered or included in the public resource registry. Owner confirms access appears after form completion; form submission itself has not been tested. Do not bypass that flow. Other free resources may be added only after review of rights, privacy, quality and actual access.
+
+One-time consolidation workflow 46244173860 completed successfully and committed validated assets. It is retired after generation; it is not intended to be rerun on already consolidated pages (subsequent run 46244733308 failed for that reason). Permanent site, browser and Lighthouse QA remain enabled. Prior Lighthouse performance scores on the expanded library were 81 (home) and 80 (Dapur reader), below target 90; do not misrepresent performance as passing.
