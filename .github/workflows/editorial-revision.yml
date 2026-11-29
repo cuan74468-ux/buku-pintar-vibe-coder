@@ -50,24 +50,7 @@ jobs:
           set -euo pipefail
           test "$(git branch --show-current)" = audit/editorial-antiduplikasi-20261129
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test -z "$(git diff --name-only | grep -vE '^(modal-nekat|tekor)\.(epub|pdf)
-          mkdir -p docs/editorial
-          cp editorial-qa-output/comparison-before.json docs/editorial/20261129-before.json
-          cp editorial-qa-output/comparison-after.json docs/editorial/20261129-after.json
-          git add -- modal-nekat.epub modal-nekat.pdf tekor.epub tekor.pdf docs/editorial/20261129-before.json docs/editorial/20261129-after.json
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Apply verified book-specific editorial revisions'
-          git push origin HEAD:refs/heads/audit/editorial-antiduplikasi-20261129
-      - name: Preserve comparison reports and PDF page renders
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: editorial-comparison-and-render
-          path: editorial-qa-output/
-          if-no-files-found: warn
-          retention-days: 14
- || true)"
+          test -z "$(git diff --name-only | grep -vE '^(modal-nekat|tekor)\.(epub|pdf)$' || true)"
           test "$(git diff --name-only 370903204d7efad07947492a9f51066a740aa99c -- modal-nekat.epub modal-nekat.pdf tekor.epub tekor.pdf | sort)" = "$(printf '%s\n' modal-nekat.epub modal-nekat.pdf tekor.epub tekor.pdf | sort)"
           mkdir -p docs/editorial
           cp editorial-qa-output/comparison-before.json docs/editorial/20261129-before.json
