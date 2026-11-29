@@ -35,7 +35,7 @@ for book,parts in author_more.items():
         PLAN[book][part]={**{k:v for k,v in prior.items() if k not in ('case','end')},**{'author_'+str(i):p for i,p in enumerate(content.split('\n\n')) if p.strip()},**{k:v for k,v in prior.items() if k in ('case','end')}}
 # Two exact chronology corrections, confirmed in the author's interview.
 CORRECTIONS={
- 'modal-nekat':{'6':('Catatan yang sama menyebut saya mulai ikut mengembangkan usaha sekitar tahun 2008.','Pada tahun 2008 saya mulai membuka usaha mandiri, terpisah dari usaha orang tua tetapi dengan brand dan produk yang sama.')},
+ 'modal-nekat':{'6':('Catatan yang sama menyebut saya mulai ikut mengembangkan usaha sekitar tahun 2008.','Saya ikut membantu usaha keluarga sebelum membuka usaha sendiri.')},
  'tekor':{'6':('Dalam catatan sejarah keluarga, saya mulai ikut mengembangkan usaha sekitar tahun 2008.','Pada tahun 2008 saya membuka usaha mandiri dengan brand dan produk yang sama; keterlibatan saya membantu orang tua sudah dimulai sebelumnya.')}
 }
 assert 2400000/8000==300
@@ -123,6 +123,34 @@ for name,patches in PLAN.items():
                 changed_node.text=old_text.replace(before,after,1)
                 corrections.append({'part':int(part),'before':before,'after':after})
             assert ps, (name,part,path)
+            # Carefully scoped changes to original teaching examples, with reversible verification.
+            code_changes=[]
+            if name=='Dapur_Vibe_Coder' and part in ('15','20'):
+                pre=tree.xpath('//*[local-name()="pre"]')[0]
+                code=pre.xpath('./*[local-name()="code"]')[0]
+                original=''.join(code.itertext())
+                if part=='15':
+                    assert original.count('PASS: belum ada tes yang dijalankan')==1
+                    revised=original.replace('PASS: belum ada tes yang dijalankan','STATUS TES: belum dijalankan')
+                else:
+                    start=original.index('  return rows.filter(')
+                    stop=original.index('\n}',start)
+                    revised=original[:start]+"""  const valid = rows.filter(([id, nama, harga, aktif]) =>
+    typeof id === 'string' && id.trim() !== '' &&
+    typeof nama === 'string' && nama.trim() !== '' &&
+    Number.isSafeInteger(harga) && harga > 0 &&
+    aktif === true
+  ).map(([id, nama, harga]) => ({ id: id.trim(), nama: nama.trim(), harga }));
+  const ids = new Set();
+  for (const item of valid) {
+    if (ids.has(item.id)) throw new Error('Duplicate menu ID');
+    ids.add(item.id);
+  }
+  return valid;"""+original[stop:]
+                new_code=E.Element(code.tag,attrib=dict(code.attrib))
+                new_code.text=revised; new_code.tail=code.tail
+                pre.replace(code,new_code)
+                code_changes.append((pre,code,new_code))
             additions=[]
             for mode,text in patch.items():
                 assert text.strip() and text not in norm(tree), (name,part,mode)
@@ -136,16 +164,20 @@ for name,patches in PLAN.items():
                 else: raise ValueError(mode)
                 p=para(text,anchor); parent=anchor.getparent()
                 if text in ('Menghitung modal yang tidak tercantum dalam rekening','Uji apakah warung dapat berjalan tanpa instruksi terus-menerus','Mengikuti perjalanan bakso sampai menjadi penerimaan','Dari cerewet menjadi pengelola proses','Mengapa data real-time belum tentu benar','Biaya yang menentukan apakah aplikasi terus dipakai','Biaya dan kepemilikan setelah rilis','Serah terima kepada klien — rancangan, bukan klaim pengalaman','Register bukti dan keterbatasan pengalaman'): p.tag='{'+X+'}h2'
+                if mode=='case':
+                    h=E.Element('{'+X+'}h2'); h.text={'modal-nekat':'Catatan Rani','tekor':'Warung Sore','Dapur_Vibe_Coder':'Jejak proyek katalog'}[name]
+                    parent.insert(parent.index(anchor)+side,h); additions.append(h)
                 parent.insert(parent.index(anchor)+side,p); additions.append(p)
             data=E.tostring(tree,encoding='utf-8',xml_declaration=True)
             check=E.fromstring(data)
             for p in additions: p.getparent().remove(p)
+            for parent,before_code,after_code in code_changes: parent.replace(after_code,before_code)
             if changed_node is not None: changed_node.text=old_text
             assert c14(tree)==old, (name,part,'original XML changed')
             assert all(norm(p) in norm(check) for p in additions), (name,part,'addition missing')
             changed[path]=data
             heading=check.xpath('//*[local-name()="h1" or local-name()="h2"]')
-            rows.append({'part':int(part),'title':norm(heading[0]) if heading else path,'added_passages':len(additions),'words_added':sum(len(t.split()) for t in patch.values()),'case_words':sum(len(t.split()) for k,t in patch.items() if k=='case'),'developmental_words':sum(len(t.split()) for k,t in patch.items() if k.startswith('enrichment_')),'original_content_preserved_except_confirmed_correction':True})
+            rows.append({'code_example_revised':bool(code_changes),'part':int(part),'title':norm(heading[0]) if heading else path,'added_passages':len(additions),'words_added':sum(len(t.split()) for t in patch.values()),'case_words':sum(len(t.split()) for k,t in patch.items() if k=='case'),'developmental_words':sum(len(t.split()) for k,t in patch.items() if k.startswith('enrichment_')),'original_content_preserved_except_confirmed_correction':True})
         with zipfile.ZipFile(target,'w') as w:
             for info in z.infolist(): w.writestr(copy.copy(info),changed.get(info.filename,z.read(info.filename)))
         with zipfile.ZipFile(target) as w:
