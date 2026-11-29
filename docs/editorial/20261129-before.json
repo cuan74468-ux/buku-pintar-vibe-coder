@@ -1,0 +1,1037 @@
+{
+  "baseline": [
+    {
+      "pair": [
+        "modal-nekat",
+        "tekor"
+      ],
+      "blocks": [
+        134,
+        155
+      ],
+      "matching_pairs": 33,
+      "matches": [
+        {
+          "text": "2026-11-28",
+          "a": [
+            {
+              "part": 2,
+              "tag": "p",
+              "text": "2026-11-28",
+              "path": "EPUB/text/title_page.xhtml"
+            }
+          ],
+          "b": [
+            {
+              "part": 2,
+              "tag": "p",
+              "text": "2026-11-28",
+              "path": "EPUB/text/title_page.xhtml"
+            }
+          ],
+          "exempt": true
+        },
+        {
+          "text": "Bahan cerita: naskah tahun 2023, arsip sejarah keluarga, Buku Saku Bakso Len (2020), SOP Cabang Curup, dan dokumentasi E-Katalog Bakso Len 1. Saya juga belajar dari materi webinar kuliner Danis Puntoadi (2020).",
+          "a": [
+            {
+              "part": 17,
+              "tag": "p",
+              "text": "Bahan cerita: naskah tahun 2023, arsip sejarah keluarga, Buku Saku Bakso Len (2020), SOP Cabang Curup, dan dokumentasi E-Katalog Bakso Len 1. Saya juga belajar dari materi webinar kuliner Danis Puntoadi (2020).",
+              "path": "EPUB/text/ch014.xhtml"
+            }
+          ],
+          "b": [
+            {
+              "part": 20,
+              "tag": "p",
+              "text": "Bahan cerita: naskah tahun 2023, arsip sejarah keluarga, Buku Saku Bakso Len (2020), SOP Cabang Curup, dan dokumentasi E-Katalog Bakso Len 1. Saya juga belajar dari materi webinar kuliner Danis Puntoadi (2020).",
+              "path": "EPUB/text/ch017.xhtml"
+            }
+          ],
+          "exempt": false
+        },
+        {
+          "text": "Buku digital gratis dari Linggau AI Studio, November 2026. Sampul menggunakan ilustrasi AI; tokoh dan adegan merupakan ilustrasi, bukan foto dokumentasi Bakso Len. Contoh hitungan merupakan ilustrasi, bukan laporan keuangan usaha. Informasi hukum, pajak dan keamanan pangan perlu disesuaikan dengan keadaan usaha serta ketentuan yang berlaku.",
+          "a": [
+            {
+              "part": 4,
+              "tag": "p",
+              "text": "Buku digital gratis dari Linggau AI Studio, November 2026. Sampul menggunakan ilustrasi AI; tokoh dan adegan merupakan ilustrasi, bukan foto dokumentasi Bakso Len. Contoh hitungan merupakan ilustrasi, bukan laporan keuangan usaha. Informasi hukum, pajak dan keamanan pangan perlu disesuaikan dengan keadaan usaha serta ketentuan yang berlaku.",
+              "path": "EPUB/text/ch001.xhtml"
+            }
+          ],
+          "b": [
+            {
+              "part": 4,
+              "tag": "p",
+              "text": "Buku digital gratis dari Linggau AI Studio, November 2026. Sampul menggunakan ilustrasi AI; tokoh dan adegan merupakan ilustrasi, bukan foto dokumentasi Bakso Len. Contoh hitungan merupakan ilustrasi, bukan laporan keuangan usaha. Informasi hukum, pajak dan keamanan pangan perlu disesuaikan dengan keadaan usaha serta ketentuan yang berlaku.",
+              "path": "EPUB/text/ch001.xhtml"
+            }
+          ],
+          "exempt": false
+        },
+        {
+          "text": "Cover",
+          "a": [
+            {
+              "part": 3,
+              "tag": "li",
+              "text": "Cover",
+              "path": "EPUB/nav.xhtml"
+            }
+          ],
+          "b": [
+            {
+              "part": 3,
+              "tag": "li",
+              "text": "Cover",
+              "path": "EPUB/nav.xhtml"
+            }
+          ],
+          "exempt": true
+        },
+        {
+          "text": "Di sini saya cuma ingin berbagi apa yang pernah saya lakukan, alami, atau ketahui. Ada pengalaman keluarga, ada catatan usaha, ada ilmu yang saya pelajari dari orang lain. Kalau saya memakai angka latihan, akan saya bilang bahwa itu contoh. Jangan sampai angka contoh malah dikira omzet warung saya.",
+          "a": [
+            {
+              "part": 5,
+              "tag": "p",
+              "text": "Di sini saya cuma ingin berbagi apa yang pernah saya lakukan, alami, atau ketahui. Ada pengalaman keluarga, ada catatan usaha, ada ilmu yang saya pelajari dari orang lain. Kalau saya memakai angka latihan, akan saya bilang bahwa itu contoh. Jangan sampai angka contoh malah dikira omzet warung saya.",
+              "path": "EPUB/text/ch002.xhtml"
+            }
+          ],
+          "b": [
+            {
+              "part": 5,
+              "tag": "p",
+              "text": "Di sini saya cuma ingin berbagi apa yang pernah saya lakukan, alami, atau ketahui. Ada pengalaman keluarga, ada catatan usaha, ada ilmu yang saya pelajari dari orang lain. Kalau saya memakai angka latihan, akan saya bilang bahwa itu contoh. Jangan sampai angka contoh malah dikira omzet warung saya.",
+              "path": "EPUB/text/ch002.xhtml"
+            }
+          ],
+          "exempt": false
+        },
+        {
+          "text": "Kalau ada yang perlu dikoreksi",
+          "a": [
+            {
+              "part": 3,
+              "tag": "li",
+              "text": "Kalau ada yang perlu dikoreksi",
+              "path": "EPUB/nav.xhtml"
+            },
+            {
+              "part": 16,
+              "tag": "h1",
+              "text": "Kalau ada yang perlu dikoreksi",
+              "path": "EPUB/text/ch013.xhtml"
+            }
+          ],
+          "b": [
+            {
+              "part": 3,
+              "tag": "li",
+              "text": "Kalau ada yang perlu dikoreksi",
+              "path": "EPUB/nav.xhtml"
+            },
+            {
+              "part": 19,
+              "tag": "h1",
+              "text": "Kalau ada yang perlu dikoreksi",
+              "path": "EPUB/text/ch016.xhtml"
+            }
+          ],
+          "exempt": false
+        },
+        {
+          "text": "Kalau nanti Anda menemukan kekeliruan, saya ingin mendengarnya. Sebutkan judul buku, bab dan bagian yang dimaksud. Jelaskan koreksinya; kalau ada rujukan yang bisa diperiksa, sertakan judul sumber atau nama lembaganya. Jangan menyertakan data pribadi orang lain. Setelah diperiksa, koreksi yang beralasan akan menjadi bahan perbaikan pembaruan berikutnya. Silakan sampaikan masukan melalui kanal kontak Linggau AI Studio di situs cuan74468-ux.github.io. Terima kasih sudah ikut membantu saya belajar.",
+          "a": [
+            {
+              "part": 16,
+              "tag": "p",
+              "text": "Kalau nanti Anda menemukan kekeliruan, saya ingin mendengarnya. Sebutkan judul buku, bab dan bagian yang dimaksud. Jelaskan koreksinya; kalau ada rujukan yang bisa diperiksa, sertakan judul sumber atau nama lembaganya. Jangan menyertakan data pribadi orang lain. Setelah diperiksa, koreksi yang beralasan akan menjadi bahan perbaikan pembaruan berikutnya. Silakan sampaikan masukan melalui kanal kontak Linggau AI Studio di situs cuan74468-ux.github.io. Terima kasih sudah ikut membantu saya belajar.",
+              "path": "EPUB/text/ch013.xhtml"
+            }
+          ],
+          "b": [
+            {
+              "part": 19,
+              "tag": "p",
+              "text": "Kalau nanti Anda menemukan kekeliruan, saya ingin mendengarnya. Sebutkan judul buku, bab dan bagian yang dimaksud. Jelaskan koreksinya; kalau ada rujukan yang bisa diperiksa, sertakan judul sumber atau nama lembaganya. Jangan menyertakan data pribadi orang lain. Setelah diperiksa, koreksi yang beralasan akan menjadi bahan perbaikan pembaruan berikutnya. Silakan sampaikan masukan melalui kanal kontak Linggau AI Studio di situs cuan74468-ux.github.io. Terima kasih sudah ikut membantu saya belajar.",
+              "path": "EPUB/text/ch016.xhtml"
+            }
+          ],
+          "exempt": false
+        },
+        {
+          "text": "Keadaan usaha kita bisa berbeda. Saya sendiri masih belajar; apa yang saya tulis hari ini bisa saja perlu diperbaiki besok. Kalau ada yang keliru, silakan dikoreksi. Saya juga ingin tahu kalau pengalaman Anda ternyata berbeda.",
+          "a": [
+            {
+              "part": 5,
+              "tag": "p",
+              "text": "Keadaan usaha kita bisa berbeda. Saya sendiri masih belajar; apa yang saya tulis hari ini bisa saja perlu diperbaiki besok. Kalau ada yang keliru, silakan dikoreksi. Saya juga ingin tahu kalau pengalaman Anda ternyata berbeda.",
+              "path": "EPUB/text/ch002.xhtml"
+            }
+          ],
+          "b": [
+            {
+              "part": 5,
+              "tag": "p",
+              "text": "Keadaan usaha kita bisa berbeda. Saya sendiri masih belajar; apa yang saya tulis hari ini bisa saja perlu diperbaiki besok. Kalau ada yang keliru, silakan dikoreksi. Saya juga ingin tahu kalau pengalaman Anda ternyata berbeda.",
+              "path": "EPUB/text/ch002.xhtml"
+            }
+          ],
+          "exempt": false
+        },
+        {
+          "text": "Linggau AI Studio",
+          "a": [
+            {
+              "part": 2,
+              "tag": "p",
+              "text": "Linggau AI Studio",
+              "path": "EPUB/text/title_page.xhtml"
+            }
+          ],
+          "b": [
+            {
+              "part": 2,
+              "tag": "p",
+              "text": "Linggau AI Studio",
+              "path": "EPUB/text/title_page.xhtml"
+            }
+          ],
+          "exempt": true
+        },
+        {
+          "text": "Lubuklinggau, Sumatera Selatan",
+          "a": [
+            {
+              "part": 5,
+              "tag": "p",
+              "text": "Lubuklinggau, Sumatera Selatan",
+              "path": "EPUB/text/ch002.xhtml"
+            }
+          ],
+          "b": [
+            {
+              "part": 5,
+              "tag": "p",
+              "text": "Lubuklinggau, Sumatera Selatan",
+              "path": "EPUB/text/ch002.xhtml"
+            }
+          ],
+          "exempt": true
+        },
+        {
+          "text": "Noferi (Ferry)",
+          "a": [
+            {
+              "part": 2,
+              "tag": "p",
+              "text": "Noferi (Ferry)",
+              "path": "EPUB/text/title_page.xhtml"
+            },
+            {
+              "part": 5,
+              "tag": "p",
+              "text": "Noferi (Ferry)",
+              "path": "EPUB/text/ch002.xhtml"
+            }
+          ],
+          "b": [
+            {
+              "part": 2,
+              "tag": "p",
+              "text": "Noferi (Ferry)",
+              "path": "EPUB/text/title_page.xhtml"
+            },
+            {
+              "part": 5,
+              "tag": "p",
+              "text": "Noferi (Ferry)",
+              "path": "EPUB/text/ch002.xhtml"
+            }
+          ],
+          "exempt": true
+        },
+        {
+          "text": "Rujukan dan catatan bacaan",
+          "a": [
+            {
+              "part": 3,
+              "tag": "li",
+              "text": "Rujukan dan catatan bacaan",
+              "path": "EPUB/nav.xhtml"
+            },
+            {
+              "part": 17,
+              "tag": "h1",
+              "text": "Rujukan dan catatan bacaan",
+              "path": "EPUB/text/ch014.xhtml"
+            }
+          ],
+          "b": [
+            {
+              "part": 3,
+              "tag": "li",
+              "text": "Rujukan dan catatan bacaan",
+              "path": "EPUB/nav.xhtml"
+            },
+            {
+              "part": 20,
+              "tag": "h1",
+              "text": "Rujukan dan catatan bacaan",
+              "path": "EPUB/text/ch017.xhtml"
+            }
+          ],
+          "exempt": false
+        },
+        {
+          "text": "Rujukan ini merupakan titik awal untuk memeriksa informasi, bukan pengganti penjelasan instansi yang berwenang. Peraturan dan tarif dapat berubah. Rujukan diperiksa pada 28 November 2026.",
+          "a": [
+            {
+              "part": 17,
+              "tag": "p",
+              "text": "Rujukan ini merupakan titik awal untuk memeriksa informasi, bukan pengganti penjelasan instansi yang berwenang. Peraturan dan tarif dapat berubah. Rujukan diperiksa pada 28 November 2026.",
+              "path": "EPUB/text/ch014.xhtml"
+            }
+          ],
+          "b": [
+            {
+              "part": 20,
+              "tag": "p",
+              "text": "Rujukan ini merupakan titik awal untuk memeriksa informasi, bukan pengganti penjelasan instansi yang berwenang. Peraturan dan tarif dapat berubah. Rujukan diperiksa pada 28 November 2026.",
+              "path": "EPUB/text/ch017.xhtml"
+            }
+          ],
+          "exempt": false
+        },
+        {
+          "text": "Saya bukan pakar bisnis, bukan mentor, apalagi motivator. Saya pedagang. Belajar ini dan itu sudah menjadi kebiasaan saya. Kadang saking banyaknya yang ingin dipelajari, malah bingung sendiri mau mulai dari mana, wkwkwk.",
+          "a": [
+            {
+              "part": 5,
+              "tag": "p",
+              "text": "Saya bukan pakar bisnis, bukan mentor, apalagi motivator. Saya pedagang. Belajar ini dan itu sudah menjadi kebiasaan saya. Kadang saking banyaknya yang ingin dipelajari, malah bingung sendiri mau mulai dari mana, wkwkwk.",
+              "path": "EPUB/text/ch002.xhtml"
+            }
+          ],
+          "b": [
+            {
+              "part": 5,
+              "tag": "p",
+              "text": "Saya bukan pakar bisnis, bukan mentor, apalagi motivator. Saya pedagang. Belajar ini dan itu sudah menjadi kebiasaan saya. Kadang saking banyaknya yang ingin dipelajari, malah bingung sendiri mau mulai dari mana, wkwkwk.",
+              "path": "EPUB/text/ch002.xhtml"
+            }
+          ],
+          "exempt": false
+        },
+        {
+          "text": "Saya ingin buku ini bisa dibaca secara gratis. Semoga ada manfaatnya dan, mudah-mudahan, menjadi amal jariyah. Anggap saja kita sedang ngobrol sambil menikmati semangkuk bakso.",
+          "a": [
+            {
+              "part": 5,
+              "tag": "p",
+              "text": "Saya ingin buku ini bisa dibaca secara gratis. Semoga ada manfaatnya dan, mudah-mudahan, menjadi amal jariyah. Anggap saja kita sedang ngobrol sambil menikmati semangkuk bakso.",
+              "path": "EPUB/text/ch002.xhtml"
+            }
+          ],
+          "b": [
+            {
+              "part": 5,
+              "tag": "p",
+              "text": "Saya ingin buku ini bisa dibaca secara gratis. Semoga ada manfaatnya dan, mudah-mudahan, menjadi amal jariyah. Anggap saja kita sedang ngobrol sambil menikmati semangkuk bakso.",
+              "path": "EPUB/text/ch002.xhtml"
+            }
+          ],
+          "exempt": false
+        },
+        {
+          "text": "Sedikit tentang saya dan buku ini",
+          "a": [
+            {
+              "part": 3,
+              "tag": "li",
+              "text": "Sedikit tentang saya dan buku ini",
+              "path": "EPUB/nav.xhtml"
+            },
+            {
+              "part": 5,
+              "tag": "h1",
+              "text": "Sedikit tentang saya dan buku ini",
+              "path": "EPUB/text/ch002.xhtml"
+            }
+          ],
+          "b": [
+            {
+              "part": 3,
+              "tag": "li",
+              "text": "Sedikit tentang saya dan buku ini",
+              "path": "EPUB/nav.xhtml"
+            },
+            {
+              "part": 5,
+              "tag": "h1",
+              "text": "Sedikit tentang saya dan buku ini",
+              "path": "EPUB/text/ch002.xhtml"
+            }
+          ],
+          "exempt": false
+        },
+        {
+          "text": "Seluruh contoh angka dalam buku ini merupakan ilustrasi pembelajaran, bukan laporan keuangan Bakso Len.",
+          "a": [
+            {
+              "part": 17,
+              "tag": "p",
+              "text": "Seluruh contoh angka dalam buku ini merupakan ilustrasi pembelajaran, bukan laporan keuangan Bakso Len.",
+              "path": "EPUB/text/ch014.xhtml"
+            }
+          ],
+          "b": [
+            {
+              "part": 20,
+              "tag": "p",
+              "text": "Seluruh contoh angka dalam buku ini merupakan ilustrasi pembelajaran, bukan laporan keuangan Bakso Len.",
+              "path": "EPUB/text/ch017.xhtml"
+            }
+          ],
+          "exempt": false
+        },
+        {
+          "text": "Table of Contents",
+          "a": [
+            {
+              "part": 3,
+              "tag": "li",
+              "text": "Table of Contents",
+              "path": "EPUB/nav.xhtml"
+            }
+          ],
+          "b": [
+            {
+              "part": 3,
+              "tag": "li",
+              "text": "Table of Contents",
+              "path": "EPUB/nav.xhtml"
+            }
+          ],
+          "exempt": true
+        },
+        {
+          "text": "Tahun 2023, ketika baru belajar menggunakan AI, saya mencoba menyusun buku ini bersama ChatGPT. Naskah itu saya buka kembali pada 2026. Ternyata banyak hal yang masih perlu diperbaiki, dari cara bercerita sampai isi materinya. Buku yang Anda baca ini adalah hasil belajar saya lagi dari catatan lama tersebut.",
+          "a": [
+            {
+              "part": 5,
+              "tag": "p",
+              "text": "Tahun 2023, ketika baru belajar menggunakan AI, saya mencoba menyusun buku ini bersama ChatGPT. Naskah itu saya buka kembali pada 2026. Ternyata banyak hal yang masih perlu diperbaiki, dari cara bercerita sampai isi materinya. Buku yang Anda baca ini adalah hasil belajar saya lagi dari catatan lama tersebut.",
+              "path": "EPUB/text/ch002.xhtml"
+            }
+          ],
+          "b": [
+            {
+              "part": 5,
+              "tag": "p",
+              "text": "Tahun 2023, ketika baru belajar menggunakan AI, saya mencoba menyusun buku ini bersama ChatGPT. Naskah itu saya buka kembali pada 2026. Ternyata banyak hal yang masih perlu diperbaiki, dari cara bercerita sampai isi materinya. Buku yang Anda baca ini adalah hasil belajar saya lagi dari catatan lama tersebut.",
+              "path": "EPUB/text/ch002.xhtml"
+            }
+          ],
+          "exempt": false
+        },
+        {
+          "text": "Tentang buku ini",
+          "a": [
+            {
+              "part": 4,
+              "tag": "h2",
+              "text": "Tentang buku ini",
+              "path": "EPUB/text/ch001.xhtml"
+            }
+          ],
+          "b": [
+            {
+              "part": 4,
+              "tag": "h2",
+              "text": "Tentang buku ini",
+              "path": "EPUB/text/ch001.xhtml"
+            }
+          ],
+          "exempt": false
+        },
+        {
+          "text": "Title Page",
+          "a": [
+            {
+              "part": 3,
+              "tag": "li",
+              "text": "Title Page",
+              "path": "EPUB/nav.xhtml"
+            }
+          ],
+          "b": [
+            {
+              "part": 3,
+              "tag": "li",
+              "text": "Title Page",
+              "path": "EPUB/nav.xhtml"
+            }
+          ],
+          "exempt": true
+        }
+      ],
+      "identical_sections": [
+        {
+          "a": 5,
+          "b": 5,
+          "text": "Sedikit tentang saya dan buku ini Saya bukan pakar bisnis, bukan mentor, apalagi motivator. Saya pedagang. Belajar ini dan itu sudah menjadi kebiasaan saya. Kadang saking banyaknya yang ingin dipelajari, malah bingung sendiri mau mulai dari mana, wkwkwk. Di sini saya cuma ingin berbagi apa yang pernah saya lakukan, alami, atau ketahui. Ada pengalaman keluarga, ada catatan usaha, ada ilmu yang saya pelajari dari orang lain. Kalau saya memakai angka latihan, akan saya bilang bahwa itu contoh. Jangan sampai angka contoh malah dikira omzet warung saya. Tahun 2023, ketika baru belajar menggunakan AI, saya mencoba menyusun buku ini bersama ChatGPT. Naskah itu saya buka kembali pada 2026. Ternyata banyak hal yang masih perlu diperbaiki, dari cara bercerita sampai isi materinya. Buku yang Anda baca ini adalah hasil belajar saya lagi dari catatan lama tersebut. Keadaan usaha kita bisa berbeda. Saya sendiri masih belajar; apa yang saya tulis hari ini bisa saja perlu diperbaiki besok. Kalau ada yang keliru, silakan dikoreksi. Saya juga ingin tahu kalau pengalaman Anda ternyata berbeda. Saya ingin buku ini bisa dibaca secara gratis. Semoga ada manfaatnya dan, mudah-mudahan, menjadi amal jariyah. Anggap saja kita sedang ngobrol sambil menikmati semangkuk bakso. Noferi (Ferry) Lubuklinggau, Sumatera Selatan"
+        },
+        {
+          "a": 16,
+          "b": 19,
+          "text": "Kalau ada yang perlu dikoreksi Kalau nanti Anda menemukan kekeliruan, saya ingin mendengarnya. Sebutkan judul buku, bab dan bagian yang dimaksud. Jelaskan koreksinya; kalau ada rujukan yang bisa diperiksa, sertakan judul sumber atau nama lembaganya. Jangan menyertakan data pribadi orang lain. Setelah diperiksa, koreksi yang beralasan akan menjadi bahan perbaikan pembaruan berikutnya. Silakan sampaikan masukan melalui kanal kontak Linggau AI Studio di situs cuan74468-ux.github.io. Terima kasih sudah ikut membantu saya belajar."
+        }
+      ]
+    },
+    {
+      "pair": [
+        "modal-nekat",
+        "Dapur_Vibe_Coder"
+      ],
+      "blocks": [
+        134,
+        649
+      ],
+      "matching_pairs": 2,
+      "matches": [
+        {
+          "text": "Table of Contents",
+          "a": [
+            {
+              "part": 3,
+              "tag": "li",
+              "text": "Table of Contents",
+              "path": "EPUB/nav.xhtml"
+            }
+          ],
+          "b": [
+            {
+              "part": 3,
+              "tag": "li",
+              "text": "Table of Contents",
+              "path": "EPUB/nav.xhtml"
+            }
+          ],
+          "exempt": true
+        },
+        {
+          "text": "Title Page",
+          "a": [
+            {
+              "part": 3,
+              "tag": "li",
+              "text": "Title Page",
+              "path": "EPUB/nav.xhtml"
+            }
+          ],
+          "b": [
+            {
+              "part": 3,
+              "tag": "li",
+              "text": "Title Page",
+              "path": "EPUB/nav.xhtml"
+            }
+          ],
+          "exempt": true
+        }
+      ],
+      "identical_sections": []
+    },
+    {
+      "pair": [
+        "tekor",
+        "Dapur_Vibe_Coder"
+      ],
+      "blocks": [
+        155,
+        649
+      ],
+      "matching_pairs": 2,
+      "matches": [
+        {
+          "text": "Table of Contents",
+          "a": [
+            {
+              "part": 3,
+              "tag": "li",
+              "text": "Table of Contents",
+              "path": "EPUB/nav.xhtml"
+            }
+          ],
+          "b": [
+            {
+              "part": 3,
+              "tag": "li",
+              "text": "Table of Contents",
+              "path": "EPUB/nav.xhtml"
+            }
+          ],
+          "exempt": true
+        },
+        {
+          "text": "Title Page",
+          "a": [
+            {
+              "part": 3,
+              "tag": "li",
+              "text": "Title Page",
+              "path": "EPUB/nav.xhtml"
+            }
+          ],
+          "b": [
+            {
+              "part": 3,
+              "tag": "li",
+              "text": "Title Page",
+              "path": "EPUB/nav.xhtml"
+            }
+          ],
+          "exempt": true
+        }
+      ],
+      "identical_sections": []
+    }
+  ],
+  "pdf_before": [
+    {
+      "pair": [
+        "modal-nekat",
+        "tekor"
+      ],
+      "blocks": [
+        162,
+        190
+      ],
+      "matches": [
+        {
+          "text": ". . . . . . . . . . . . . . . . . . . . 3 Sedikit tentang saya dan buku ini",
+          "a_pages": [
+            2
+          ],
+          "b_pages": [
+            2
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Bahan cerita: naskah tahun 2023, arsip sejarah keluarga, Buku Saku Bakso Len (2020), SOP Cabang Curup, dan dokumentasi E-Katalog Bakso Len 1. Saya juga belajar dari materi webinar kuliner Danis Puntoadi (2020).",
+          "a_pages": [
+            18
+          ],
+          "b_pages": [
+            19
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Buku digital gratis dari Linggau AI Studio, November 2026. Sampul menggunakan ilustrasi AI; tokoh dan adegan merupakan ilustrasi, bukan foto dokumentasi Bakso Len. Contoh hitungan merupakan ilustrasi, bukan laporan keuangan usaha. Informasi hukum, pajak dan keamanan pangan perlu disesuaikan dengan keadaan usaha serta ketentuan yang berlaku.",
+          "a_pages": [
+            2
+          ],
+          "b_pages": [
+            2
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Daftar isi",
+          "a_pages": [
+            2
+          ],
+          "b_pages": [
+            2
+          ],
+          "metadata_or_page_number": true
+        },
+        {
+          "text": "Di sini saya cuma ingin berbagi apa yang pernah saya lakukan, alami, atau ketahui. Ada pengalaman keluarga, ada catatan usaha, ada ilmu yang saya pelajari dari orang lain. Kalau saya memakai angka latihan, akan saya bilang bahwa itu contoh. Jangan sampai angka contoh malah dikira omzet warung saya.",
+          "a_pages": [
+            3
+          ],
+          "b_pages": [
+            3
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Kalau ada yang perlu dikoreksi",
+          "a_pages": [
+            17
+          ],
+          "b_pages": [
+            18
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Kalau nanti Anda menemukan kekeliruan, saya ingin mendengarnya. Sebutkan judul buku, bab dan bagian yang dimaksud. Jelaskan koreksinya; kalau ada rujukan yang bisa diperiksa, sertakan judul sumber atau nama lembaganya. Jangan menyertakan data pribadi orang lain. Setelah diperiksa, koreksi yang beralasan akan menjadi bahan perbaikan pembaruan berikutnya. Silakan sampaikan masukan melalui kanal kontak Linggau AI Studio di situs cuan74468-ux.github.io. Terima kasih sudah ikut membantu saya belajar.",
+          "a_pages": [
+            17
+          ],
+          "b_pages": [
+            18
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Keadaan usaha kita bisa berbeda. Saya sendiri masih belajar; apa yang saya tulis hari ini bisa saja perlu diperbaiki besok. Kalau ada yang keliru, silakan dikoreksi. Saya juga ingin tahu kalau pengalaman Anda ternyata berbeda.",
+          "a_pages": [
+            3
+          ],
+          "b_pages": [
+            3
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Lubuklinggau, Sumatera Selatan",
+          "a_pages": [
+            3
+          ],
+          "b_pages": [
+            3
+          ],
+          "metadata_or_page_number": true
+        },
+        {
+          "text": "Noferi (Ferry)",
+          "a_pages": [
+            3
+          ],
+          "b_pages": [
+            3
+          ],
+          "metadata_or_page_number": true
+        },
+        {
+          "text": "Noferi (Ferry) · Linggau AI Studio",
+          "a_pages": [
+            2
+          ],
+          "b_pages": [
+            2
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Noferi · Linggau AI Studio 10",
+          "a_pages": [
+            10
+          ],
+          "b_pages": [
+            10
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Noferi · Linggau AI Studio 11",
+          "a_pages": [
+            11
+          ],
+          "b_pages": [
+            11
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Noferi · Linggau AI Studio 12",
+          "a_pages": [
+            12
+          ],
+          "b_pages": [
+            12
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Noferi · Linggau AI Studio 13",
+          "a_pages": [
+            13
+          ],
+          "b_pages": [
+            13
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Noferi · Linggau AI Studio 14",
+          "a_pages": [
+            14
+          ],
+          "b_pages": [
+            14
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Noferi · Linggau AI Studio 15",
+          "a_pages": [
+            15
+          ],
+          "b_pages": [
+            15
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Noferi · Linggau AI Studio 16",
+          "a_pages": [
+            16
+          ],
+          "b_pages": [
+            16
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Noferi · Linggau AI Studio 17",
+          "a_pages": [
+            17
+          ],
+          "b_pages": [
+            17
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Noferi · Linggau AI Studio 18",
+          "a_pages": [
+            18
+          ],
+          "b_pages": [
+            18
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Noferi · Linggau AI Studio 2",
+          "a_pages": [
+            2
+          ],
+          "b_pages": [
+            2
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Noferi · Linggau AI Studio 3",
+          "a_pages": [
+            3
+          ],
+          "b_pages": [
+            3
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Noferi · Linggau AI Studio 4",
+          "a_pages": [
+            4
+          ],
+          "b_pages": [
+            4
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Noferi · Linggau AI Studio 5",
+          "a_pages": [
+            5
+          ],
+          "b_pages": [
+            5
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Noferi · Linggau AI Studio 6",
+          "a_pages": [
+            6
+          ],
+          "b_pages": [
+            6
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Noferi · Linggau AI Studio 7",
+          "a_pages": [
+            7
+          ],
+          "b_pages": [
+            7
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Noferi · Linggau AI Studio 8",
+          "a_pages": [
+            8
+          ],
+          "b_pages": [
+            8
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Noferi · Linggau AI Studio 9",
+          "a_pages": [
+            9
+          ],
+          "b_pages": [
+            9
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Rujukan dan catatan bacaan",
+          "a_pages": [
+            17
+          ],
+          "b_pages": [
+            18
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Rujukan ini merupakan titik awal untuk memeriksa informasi, bukan pengganti penjelasan instansi yang berwenang. Peraturan dan tarif dapat berubah. Rujukan diperiksa pada 28 November 2026.",
+          "a_pages": [
+            17
+          ],
+          "b_pages": [
+            18
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Saya bukan pakar bisnis, bukan mentor, apalagi motivator. Saya pedagang. Belajar ini dan itu sudah menjadi kebiasaan saya. Kadang saking banyaknya yang ingin dipelajari, malah bingung sendiri mau mulai dari mana, wkwkwk.",
+          "a_pages": [
+            3
+          ],
+          "b_pages": [
+            3
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Saya ingin buku ini bisa dibaca secara gratis. Semoga ada manfaatnya dan, mudah-mudahan, menjadi amal jariyah. Anggap saja kita sedang ngobrol sambil menikmati semangkuk bakso.",
+          "a_pages": [
+            3
+          ],
+          "b_pages": [
+            3
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Sedikit tentang saya dan buku ini",
+          "a_pages": [
+            3
+          ],
+          "b_pages": [
+            3
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Seluruh contoh angka dalam buku ini merupakan ilustrasi pembelajaran, bukan laporan keuangan Bakso Len.",
+          "a_pages": [
+            18
+          ],
+          "b_pages": [
+            19
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Tahun 2023, ketika baru belajar menggunakan AI, saya mencoba menyusun buku ini bersama ChatGPT. Naskah itu saya buka kembali pada 2026. Ternyata banyak hal yang masih perlu diperbaiki, dari cara bercerita sampai isi materinya. Buku yang Anda baca ini adalah hasil belajar saya lagi dari catatan lama tersebut.",
+          "a_pages": [
+            3
+          ],
+          "b_pages": [
+            3
+          ],
+          "metadata_or_page_number": false
+        },
+        {
+          "text": "Tentang buku ini",
+          "a_pages": [
+            2
+          ],
+          "b_pages": [
+            2
+          ],
+          "metadata_or_page_number": false
+        }
+      ],
+      "matching_pairs": 36
+    },
+    {
+      "pair": [
+        "modal-nekat",
+        "Dapur_Vibe_Coder"
+      ],
+      "blocks": [
+        162,
+        1375
+      ],
+      "matches": [
+        {
+          "text": "Daftar isi",
+          "a_pages": [
+            2
+          ],
+          "b_pages": [
+            3
+          ],
+          "metadata_or_page_number": true
+        }
+      ],
+      "matching_pairs": 1
+    },
+    {
+      "pair": [
+        "tekor",
+        "Dapur_Vibe_Coder"
+      ],
+      "blocks": [
+        190,
+        1375
+      ],
+      "matches": [
+        {
+          "text": "Daftar isi",
+          "a_pages": [
+            2
+          ],
+          "b_pages": [
+            3
+          ],
+          "metadata_or_page_number": true
+        }
+      ],
+      "matching_pairs": 1
+    }
+  ],
+  "part_counts": {
+    "modal-nekat": 17,
+    "tekor": 20,
+    "Dapur_Vibe_Coder": 36
+  },
+  "protected": {
+    "Dapur_Vibe_Coder.pdf": "e3662eaba94dc5314d0dcae0e32d5bb3ae421af8",
+    "Dapur_Vibe_Coder.epub": "d487f77c551922e548848bafadee23929819557e",
+    "assets/web/reader-content.zip": "be24927c6ea589c85f232412bf51b9ada5b79f2d"
+  },
+  "pdf": {}
+}
