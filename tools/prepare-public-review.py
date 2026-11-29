@@ -64,7 +64,7 @@ for original,title,slug,cover,coverpath,detail,previous,summary in books:
     changes=epub_version(root/'storytelling-preview'/(original+'-storytelling-candidate.epub'),ep,title,slug)
     proof(ep,pdf)
     with fitz.open(pdf) as doc:
-        assert label.upper() in ' '.join(p.get_text() for p in doc[1:3]).upper()
+        assert label.upper() in ' '.join(' '.join(p.get_text() for p in doc[1:3]).split()).upper()
         pages=len(doc);overflow=[i+1 for i,p in enumerate(doc) if any(v[6]==0 and (v[0]<-1 or v[2]>p.rect.width+1 or v[1]<-1 or v[3]>p.rect.height+1) for v in p.get_text('blocks'))]
         assert not overflow,(title,overflow)
     key=slug+'-revisi'; url=key+'-baca.html'
