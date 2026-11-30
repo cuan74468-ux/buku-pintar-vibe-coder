@@ -32,9 +32,10 @@
     sun.setUTCDate(sun.getUTCDate()+6);
     return [mon.toISOString().slice(0,10),sun.toISOString().slice(0,10)];
   }
+  let dateFormatter;
   function niceDate(value){
-    const parsed=new Date(value+'T00:00:00Z');
-    return Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(parsed);
+    dateFormatter ||= Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+    return dateFormatter.format(new Date(value+'T00:00:00Z'));
   }
   function node(tag,className,text){
     const n=document.createElement(tag);
