@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "guides": [
+    {
+      "id": "panduan-belajar-ai-membuat-aplikasi",
+      "title": "Belajar AI untuk Membuat Website dan Aplikasi UMKM",
+      "description": "Panduan pemula menentukan spesifikasi, memeriksa kode dan menguji hasil.",
+      "category": "AI & Teknologi",
+      "url": "panduan-belajar-ai-membuat-aplikasi.html",
+      "publishedAt": "2026-11-29",
+      "status": "published"
+    },
+    {
+      "id": "panduan-memulai-usaha-kuliner",
+      "title": "Cara Memulai Usaha Kuliner: Hitung Modal Sebelum Sewa",
+      "description": "Uji permintaan pasar, hitung modal kerja dan titik impas.",
+      "category": "Bisnis Kuliner",
+      "url": "panduan-memulai-usaha-kuliner.html",
+      "publishedAt": "2026-11-29",
+      "status": "published"
+    },
+    {
+      "id": "panduan-rekonsiliasi-stok-kas-umkm",
+      "title": "Panduan Rekonsiliasi Stok dan Kas UMKM",
+      "description": "Panduan memeriksa selisih stok dan kas dalam usaha.",
+      "category": "Bisnis Kuliner",
+      "url": "panduan-rekonsiliasi-stok-kas-umkm.html",
+      "publishedAt": "2026-11-29",
+      "status": "published"
+    }
+  ]
+}

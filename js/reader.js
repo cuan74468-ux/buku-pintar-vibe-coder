@@ -3,15 +3,16 @@
 'use strict';
 const $=id=>document.getElementById(id), content=$('readerContent'), toc=$('readerToc'), select=$('chapterSelect'), search=$('readerSearch'), results=$('searchResults');
 const decoder=new TextDecoder('utf-8'), parser=new DOMParser();
-const sources=Object.freeze({
- "modal-nekat-revisi":{"title": "Modal Nekat?", "epub": "edisi-pengembangan/modal-nekat.epub", "pdf": "edisi-pengembangan/modal-nekat.pdf", "cover": "modal-nekat-cover.jpg", "coverPath": "EPUB/media/modal-nekat-cover.jpg"},
- "tekor-revisi":{"title": "Tekor", "epub": "edisi-pengembangan/tekor.epub", "pdf": "edisi-pengembangan/tekor.pdf", "cover": "tekor-cover.jpg", "coverPath": "EPUB/media/tekor-cover.jpg"},
- "dapur-vibe-coder-revisi":{"title": "Dapur Vibe Coder", "epub": "edisi-pengembangan/Dapur_Vibe_Coder.epub", "pdf": "edisi-pengembangan/Dapur_Vibe_Coder.pdf", "cover": "assets/web/cover.webp", "coverPath": "EPUB/media/cover.jpg"},
- 'modal-nekat':{title:'Modal Nekat?',epub:'edisi-pengembangan/modal-nekat.epub',pdf:'edisi-pengembangan/modal-nekat.pdf',cover:'modal-nekat-cover.jpg',coverPath:'EPUB/media/modal-nekat-cover.jpg'},
- tekor:{title:'Tekor',epub:'edisi-pengembangan/tekor.epub',pdf:'edisi-pengembangan/tekor.pdf',cover:'tekor-cover.jpg',coverPath:'EPUB/media/tekor-cover.jpg'}
-});
 const key=document.body.dataset.book||'';
-const source=Object.prototype.hasOwnProperty.call(sources,key)?sources[key]:{title:'Dapur Vibe Coder',epub:'edisi-pengembangan/Dapur_Vibe_Coder.epub',pdf:'edisi-pengembangan/Dapur_Vibe_Coder.pdf',cover:'assets/web/cover.webp',coverPath:'EPUB/media/cover.jpg'};
+function readSource(){
+ try{
+  const s=JSON.parse(document.body.dataset.reader||'null');
+  const local=(v,ext)=>typeof v==='string'&&/^[A-Za-z0-9._/-]+$/.test(v)&&!v.startsWith('/')&&!v.includes('//')&&!v.split('/').some(p=>p==='.'||p==='..')&&ext.test(v);
+  if(!s||typeof s.title!=='string'||!s.title.trim()||!local(s.epub,/\.epub$/i)||!local(s.pdf,/\.pdf$/i)||!local(s.cover,/\.(?:png|jpe?g|webp)$/i)||!local(s.coverPath,/\.(?:png|jpe?g|webp)$/i))return null;
+  return Object.freeze(s);
+ }catch{return null;}
+}
+const source=readSource();
 const MAX=8*1024*1024, allowed=new Set('h1 h2 h3 h4 h5 h6 p div section article main aside span strong b em i u s del ins small sub sup br hr ul ol li dl dt dd blockquote pre code table caption thead tbody tfoot tr th td figure figcaption a img'.split(' '));
 const xml=s=>{const d=parser.parseFromString(s,'application/xml');if(d.querySelector('parsererror'))throw Error('Dokumen EPUB tidak valid.');return d;};
 const resolve=(from,href)=>{try{const u=new URL(href,'https://epub.invalid/'+from);if(u.origin!=='https://epub.invalid')return null;const path=decodeURIComponent(u.pathname.slice(1));if(!path||path.includes('..')||path.includes('\\'))return null;return {path,hash:decodeURIComponent(u.hash.slice(1))};}catch{return null;}};
@@ -81,7 +82,8 @@ function doSearch(){
  for(const {c,i} of matches){const b=el('button',c.title);b.type='button';b.addEventListener('click',()=>show(i,'',true));results.append(b);}
 }
 async function load(){
- let r;if(source.optimized){try{r=await fetch(source.optimized);if(!r.ok)throw Error('Arsip ringan tidak tersedia.');}catch{r=await fetch(source.epub);}}else{r=await fetch(source.epub);}if(!r.ok)throw Error('File buku tidak dapat dimuat.');
+ if(!source)throw Error('Metadata pembaca tidak valid.');
+ const r=await fetch(source.epub);if(!r.ok)throw Error('File buku tidak dapat dimuat.');
  const archive=zip(await r.arrayBuffer()),container=xml(await archive.read('META-INF/container.xml')),packagePath=[...container.getElementsByTagNameNS('*','rootfile')][0]?.getAttribute('full-path');
  if(!packagePath)throw Error('Paket EPUB tidak ditemukan.');
  const packageDoc=xml(await archive.read(packagePath)),manifest=new Map([...packageDoc.getElementsByTagNameNS('*','item')].map(n=>[n.getAttribute('id'),n.getAttribute('href')]));
@@ -99,5 +101,5 @@ select.addEventListener('change',()=>show(Number(select.value),'',true));search.
 $('prevChapter').addEventListener('click',()=>show(current-1,'',true));$('nextChapter').addEventListener('click',()=>show(current+1,'',true));
 content.addEventListener('click',e=>{const a=e.target.closest('a[data-chapter]');if(!a)return;e.preventDefault();show(Number(a.dataset.chapter),a.dataset.anchor,true);});
 for(const [id,delta] of [['fontMinus',-1],['fontPlus',1]])$(id).addEventListener('click',()=>{readingSize=Math.max(15,Math.min(26,readingSize+delta));document.documentElement.style.setProperty('--read-size',readingSize+'px');});
-load().catch(()=>{content.setAttribute('aria-busy','false');$('readerPosition').textContent='Pembaca tidak tersedia';content.replaceChildren(el('p','Pembaca online tidak dapat memuat buku pada perangkat ini. Gunakan file asli di bawah.'));const p=el('a','Buka PDF');p.href=source.pdf;const e=el('a','Unduh EPUB');e.href=source.epub;e.download='';content.append(p,el('p','atau'),e);});
+load().catch(()=>{content.setAttribute('aria-busy','false');$('readerPosition').textContent='Pembaca tidak tersedia';content.replaceChildren(el('p','Pembaca online tidak dapat memuat buku pada perangkat ini. Gunakan file asli di bawah.'));if(!source)return;const p=el('a','Buka PDF');p.href=source.pdf;const e=el('a','Unduh EPUB');e.href=source.epub;e.download='';content.append(p,el('p','atau'),e);});
 })();

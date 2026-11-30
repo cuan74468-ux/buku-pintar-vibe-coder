@@ -50,7 +50,8 @@ document.addEventListener('click',e=>{
  const a=e.target.closest?.('a[href]');if(!a)return;
  let u;try{u=new URL(a.href)}catch{return}
  const m=u.hostname==='github.com'&&u.pathname.match(/^\/cuan74468-ux\/buku-pintar-vibe-coder\/releases\/download\/dapur-vibe-coder\/Dapur_Vibe_Coder\.(pdf|epub)$/);
- if(m){send('ebook_download_click',{file_format:m[1]});return}
+ if(m){send('ebook_download_click',{file_format:m[1],edition:'legacy'});return}
+ const active=u.origin===location.origin&&u.pathname.startsWith(BASE+'edisi-pengembangan/')&&u.pathname.match(/\/([A-Za-z0-9_-]+)\.(pdf|epub)$/);if(active){send('ebook_download_click',{book_file:active[1],file_format:active[2],edition:'active'});return}
  const types={'classroom.google.com':'classroom','docs.google.com':'form','youtube.com':'youtube','www.youtube.com':'youtube'};
  if(types[u.hostname])send('learning_link_click',{destination_type:types[u.hostname]});
 },true);
