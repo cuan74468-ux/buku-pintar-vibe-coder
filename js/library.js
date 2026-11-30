@@ -186,7 +186,7 @@
     const link=window.location.origin+window.location.pathname;
     const feedback=$('#shareFeedback');
     try{
-      if(navigator.share)await navigator.share({title:'Pustaka eBook Linggau AI Studio',text:'Jelajahi eBook gratis dan cek rilis baru.',url:link});
+      if(navigator.share)await navigator.share({title:'Pustaka Digital Linggau AI Studio',text:'Jelajahi buku, kelas, aplikasi, dan materi digital untuk belajar dan berkarya.',url:link});
       else if(navigator.clipboard){await navigator.clipboard.writeText(link);if(feedback)feedback.textContent='Tautan pustaka disalin.';}
       else if(feedback)feedback.textContent='Salin tautan halaman dari bilah alamat browser.';
     }catch(err){
