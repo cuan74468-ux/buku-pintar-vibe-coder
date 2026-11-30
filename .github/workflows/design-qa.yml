@@ -18,6 +18,8 @@ on:
       - 'css/**'
       - 'js/**'
       - 'tests/**'
+      - 'tools/publish-library.cjs'
+      - 'tools/build-reader-assets.py'
       - '.github/workflows/design-qa.yml'
   pull_request:
     branches: [main]
@@ -42,5 +44,9 @@ jobs:
       - name: Verify JavaScript syntax
         run: |
           for file in js/*.js; do node --check "$file" || exit 1; done
+      - name: Verify exact reader archive parity
+        run: python3 tools/build-reader-assets.py --check
+      - name: Verify generated public catalog
+        run: node tools/publish-library.cjs --check
       - name: Test page and ebook integrity
         run: node --test tests/site.test.cjs

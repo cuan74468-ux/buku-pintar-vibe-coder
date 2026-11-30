@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-11-29",
+  "lastUpdated": "2026-11-30",
   "resources": [
     {
       "id": "chapter-1-registration",
@@ -10,7 +10,20 @@
       "url": "https://docs.google.com/forms/d/e/1FAIpQLSfzESJyEBbfKCbc8-xBmmF4muhKqjSzf9E40__3sTAUe01NOA/viewform",
       "status": "published",
       "access": "free",
-      "requiresAccount": false
+      "requiresAccount": false,
+      "category": "AI & Teknologi",
+      "publishedAt": "2026-11-29"
+    },
+    {
+      "id": "portal-umkm-juara",
+      "type": "application",
+      "title": "Portal UMKM Juara",
+      "description": "Portal informasi dan layanan digital untuk pelaku UMKM. Ketentuan akses mengikuti portal tujuan.",
+      "url": "https://website-portal-umkm-juara-git-main-potal-umkm-juara.vercel.app/dashboard",
+      "status": "published",
+      "access": "free",
+      "category": "Bisnis & UMKM",
+      "publishedAt": "2026-11-30"
     }
   ]
 }

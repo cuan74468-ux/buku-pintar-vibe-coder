@@ -20,7 +20,10 @@
       "readerUrl": "baca.html",
       "pages": 96,
       "type": "ebook",
-      "updatedAt": "2026-11-29"
+      "updatedAt": "2026-11-29",
+      "cardCover": "assets/web/mockup.webp",
+      "readerCover": "assets/web/cover.webp",
+      "coverPath": "EPUB/media/cover.jpg"
     },
     {
       "id": "modal-nekat",
@@ -40,7 +43,10 @@
       "detailUrl": "modal-nekat.html",
       "pages": 42,
       "type": "ebook",
-      "updatedAt": "2026-11-29"
+      "updatedAt": "2026-11-29",
+      "cardCover": "modal-nekat-cover.jpg",
+      "readerCover": "modal-nekat-cover.jpg",
+      "coverPath": "EPUB/media/modal-nekat-cover.jpg"
     },
     {
       "id": "tekor",
@@ -60,7 +66,10 @@
       "detailUrl": "tekor.html",
       "pages": 44,
       "type": "ebook",
-      "updatedAt": "2026-11-29"
+      "updatedAt": "2026-11-29",
+      "cardCover": "tekor-cover.jpg",
+      "readerCover": "tekor-cover.jpg",
+      "coverPath": "EPUB/media/tekor-cover.jpg"
     }
   ]
 }

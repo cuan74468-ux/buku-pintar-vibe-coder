@@ -32,9 +32,10 @@
     sun.setUTCDate(sun.getUTCDate()+6);
     return [mon.toISOString().slice(0,10),sun.toISOString().slice(0,10)];
   }
+  let dateFormatter;
   function niceDate(value){
-    const parsed=new Date(value+'T00:00:00Z');
-    return Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(parsed);
+    dateFormatter ||= Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+    return dateFormatter.format(new Date(value+'T00:00:00Z'));
   }
   function node(tag,className,text){
     const n=document.createElement(tag);
@@ -44,7 +45,7 @@
   }
   function anchor(href,text,className='',download=false){
     const a=node('a',className,text);
-    a.href=download&&/^Dapur_Vibe_Coder\.(pdf|epub)$/.test(href)?'https://github.com/cuan74468-ux/buku-pintar-vibe-coder/releases/download/dapur-vibe-coder/'+href:href;
+    a.href=href;
     if(download)a.setAttribute('download','');
     return a;
   }
@@ -56,7 +57,7 @@
     const cover=anchor(mainUrl,'','library-cover',directDownload);
     cover.setAttribute('aria-label',(directDownload?'Unduh ':'Lihat ')+book.title);
     const img=node('img');
-    img.src=book.cover==='Dapur_Vibe_Coder_Mockup.jpg'?'assets/web/mockup.webp':book.cover;img.alt='Sampul '+book.title;if(book.cover==='Dapur_Vibe_Coder_Mockup.jpg'){img.width=480;img.height=720;}else img.loading='lazy';
+    img.src=book.cardCover||book.cover;img.alt='Sampul '+book.title;img.loading='lazy';img.decoding='async';
     cover.append(img,node('span','book-cover-tag','Gratis'));
     const body=node('div','library-book-content');
     body.append(node('span','book-category','eBook · '+book.category));
@@ -87,7 +88,7 @@
       else a.setAttribute('download','');
     }
     const img=$('#featuredCover');
-    if(img){img.src=book.cover;img.alt='Sampul '+book.title;}
+    if(img){img.src=book.cardCover||book.cover;img.alt='Sampul '+book.title;}
     const title=$('#featuredTitle');
     if(title)title.textContent=book.title;
     const meta=$('#featuredMeta');
@@ -128,7 +129,9 @@
       const epub=book.downloads.epub?safeFile(book.downloads.epub):'';
       if((book.downloads.pdf&&!pdf)||(book.downloads.epub&&!epub))throw Error('Path unduhan tidak aman.');
       if(book.status==='published'&&!pdf&&!epub)throw Error('Buku terbit belum memiliki berkas unduhan.');
-      return {...book,cover,detailUrl,readerUrl,downloads:{pdf,epub}};
+      const cardCover=book.cardCover?safeFile(book.cardCover):cover;
+      if(!cardCover||!/\.(?:png|jpg|jpeg|webp)$/i.test(cardCover))throw Error('Sampul katalog tidak valid.');
+      return {...book,cover,cardCover,detailUrl,readerUrl,downloads:{pdf,epub}};
     });
     const lastUpdated=String(data.lastUpdated||'');
     if(!iso.test(lastUpdated))throw Error('Tanggal pembaruan katalog tidak valid.');
@@ -154,15 +157,29 @@
     const hint=$('#weekHint');
     if(hint)hint.textContent='Data katalog terakhir diperbarui '+niceDate(lastUpdated)+'. Pekan dihitung otomatis (WIB); rilis baru hanya muncul setelah pengelola menerbitkannya. Tidak ada jadwal terbit mingguan yang dijanjikan.';
   }
-  function render(books,query=''){
-    const value=query.trim().toLocaleLowerCase('id-ID');
-    const visible=value?books.filter(b=>[b.title,b.subtitle,b.category,b.author,b.summary||''].some(x=>String(x).toLocaleLowerCase('id-ID').includes(value))):books;
-    const fragment=document.createDocumentFragment();
-    for(const book of visible)fragment.append(bookCard(book));
-    if(!visible.length)fragment.append(node('p','catalog-empty','Tidak ada buku yang cocok dengan pencarian. Coba kata lain.'));
-    grid.replaceChildren(fragment);
+  const PAGE_SIZE=12;
+  let page=1;
+  const category=$('#bookCategory'),sort=$('#bookSort'),pager=$('#bookPagination');
+  function selectPage(books,query='',cat='',order='newest',requested=1){
+    const q=query.trim().toLocaleLowerCase('id-ID');
+    const filtered=books.filter(b=>(!cat||b.category===cat)&&(!q||[b.title,b.subtitle,b.category,b.author,b.summary||''].some(x=>String(x).toLocaleLowerCase('id-ID').includes(q))));
+    filtered.sort((a,b)=>order==='title'?a.title.localeCompare(b.title,'id'):b.publishedAt.localeCompare(a.publishedAt)||a.title.localeCompare(b.title,'id'));
+    const pages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE)),current=Math.max(1,Math.min(pages,Number.isInteger(requested)?requested:1));
+    return {items:filtered.slice((current-1)*PAGE_SIZE,current*PAGE_SIZE),total:filtered.length,pages,current};
+  }
+  function render(books,query='',initial=false){
+    const result=selectPage(books,query,category?.value||'',sort?.value||'newest',page);
+    page=result.current;
+    const existing=initial?Array.from(grid.querySelectorAll('[data-book-id]')):[];
+    const same=initial&&existing.length===result.items.length&&existing.every((card,i)=>card.dataset.bookId===result.items[i].id&&card.dataset.bookUpdated===result.items[i].updatedAt);
+    if(!same){const fragment=document.createDocumentFragment();for(const book of result.items)fragment.append(bookCard(book));if(!result.total)fragment.append(node('p','catalog-empty','Tidak ada buku yang cocok. Coba kata lain atau ubah kategori.'));grid.replaceChildren(fragment);}
     const count=$('#catalogSearchCount');
-    if(count)count.textContent=value?visible.length+' dari '+books.length+' buku':'';
+    if(count)count.textContent=result.total+' dari '+books.length+' buku';
+    if(pager){
+      pager.hidden=result.pages<=1;
+      $('#bookPrevious').disabled=page<=1;$('#bookNext').disabled=page>=result.pages;
+      $('#bookPage').textContent='Halaman '+page+' dari '+result.pages;
+    }
   }
   const share=$('#shareLibrary');
   share?.addEventListener('click',async()=>{
@@ -184,12 +201,16 @@
       const today=localDay();
       const published=books.filter(b=>b.status==='published'&&b.publishedAt<=today)
         .sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt)||a.title.localeCompare(b.title,'id'));
-      render(published);
+      render(published,'',true);
       featuredBook(published[0]);
       upcomingNotice(books,today);
       if(search){
         toolbar.hidden=published.length===0;
-        search.addEventListener('input',()=>render(published,search.value));
+        if(category){for(const name of [...new Set(published.map(b=>b.category))].sort((a,b)=>a.localeCompare(b,'id'))){const opt=node('option','',name);opt.value=name;category.append(opt);}}
+        const reset=()=>{page=1;render(published,search.value);};
+        search.addEventListener('input',reset);category?.addEventListener('change',reset);sort?.addEventListener('change',reset);
+        $('#bookPrevious')?.addEventListener('click',()=>{page--;render(published,search.value);});
+        $('#bookNext')?.addEventListener('click',()=>{page++;render(published,search.value);});
       }
       const count=$('#catalogCount');
       if(count)count.textContent=String(published.length).padStart(2,'0')+' JUDUL TERSEDIA';
@@ -205,5 +226,5 @@
   }
   load();
   // Available for small isolated tests without opening the public site.
-  window.LINGGAU_LIBRARY={localDay,weeklyBounds,niceDate,validate,weeklyAnnouncement};
+  window.LINGGAU_LIBRARY={localDay,weeklyBounds,niceDate,validate,weeklyAnnouncement,selectPage};
 })();
