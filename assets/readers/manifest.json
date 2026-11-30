@@ -1,0 +1,23 @@
+{
+  "buku-pintar-vibe-coder-edisi-1": {
+    "source": "edisi-pengembangan/Dapur_Vibe_Coder.epub",
+    "sourceSha256": "9104e6edcc66aaa02400b1ed077f6e6fcde45684771a501ad8b6cf0bdbea38ec",
+    "archive": "assets/readers/buku-pintar-vibe-coder-edisi-1.zip",
+    "sha256": "06fb002ce169686e841226935a835ebb1b02ad1fd5c4b94a7c0077eb189da574",
+    "bytes": 80570
+  },
+  "modal-nekat": {
+    "source": "edisi-pengembangan/modal-nekat.epub",
+    "sourceSha256": "9421a70081bc8adf63f47cd0db73140eaa272918030bfb610382d68815eb20de",
+    "archive": "assets/readers/modal-nekat.zip",
+    "sha256": "f08f8add54232495fc31ed38865c74dbb4c52fa24648313996a5b295fa9cc10a",
+    "bytes": 34112
+  },
+  "tekor": {
+    "source": "edisi-pengembangan/tekor.epub",
+    "sourceSha256": "09722be30a8bded461a900e4d645a12a53900c5d08ea2b31d905bf2766f55298",
+    "archive": "assets/readers/tekor.zip",
+    "sha256": "41191982064e8720ec744150d1403ceddf08659a7b6354c491e9dd14e49d903d",
+    "bytes": 37205
+  }
+}
