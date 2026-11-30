@@ -1,7 +1,17 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-11-29",
+  "lastUpdated": "2026-11-30",
   "items": [
+    {
+      "id": "portal-umkm-juara",
+      "type": "app",
+      "title": "Portal UMKM Juara",
+      "description": "Portal informasi dan layanan digital untuk pelaku UMKM. Ketentuan akses mengikuti portal tujuan.",
+      "category": "Bisnis & UMKM",
+      "publishedAt": "2026-11-30",
+      "url": "https://website-portal-umkm-juara-git-main-potal-umkm-juara.vercel.app/dashboard",
+      "requiresAccount": false
+    },
     {
       "id": "panduan-belajar-ai-membuat-aplikasi",
       "type": "article",
