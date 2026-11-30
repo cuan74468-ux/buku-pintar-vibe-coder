@@ -161,7 +161,7 @@ test('SEO canonical metadata, public FAQ, Book schema and sitemap are consistent
  assert(detail.includes('https://cuan74468-ux.github.io/bakso-len-1-menu/'));
 });
 
-test('local relevance is visible and truthful; national book access preserved',()=>{assert(home.includes('Pustaka Digital Gratis | AI &amp; UMKM - Linggau AI Studio'));assert(home.includes('Linggau AI Studio di Lubuklinggau'));assert(detail.includes('Lubuklinggau, Sumatera Selatan'));assert(detail.includes('maupun seluruh Indonesia'));assert(detail.includes('Gratis Rp0'));const schema=JSON.parse(detail.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);assert(!schema['@graph'].some(x=>x['@type']==='LocalBusiness'||x['@type']==='Restaurant'));});
+test('local relevance is visible and truthful; national book access preserved',()=>{assert(home.includes('Pustaka Digital Linggau AI Studio | Buku, Kelas &amp; Aplikasi'));assert(home.includes('Linggau AI Studio di Lubuklinggau'));assert(detail.includes('Lubuklinggau, Sumatera Selatan'));assert(detail.includes('maupun seluruh Indonesia'));assert(detail.includes('Gratis Rp0'));const schema=JSON.parse(detail.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);assert(!schema['@graph'].some(x=>x['@type']==='LocalBusiness'||x['@type']==='Restaurant'));});
 
 test('web derivatives are present, hash verified and originals preserved',()=>{const crypto=require('node:crypto');const manifest=JSON.parse(read('assets/web/manifest.json'));for(const [name,info] of Object.entries(manifest)){const bytes=fs.readFileSync(path.join(root,'assets/web',name));assert.equal(bytes.length,info.bytes);assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),info.sha256);}assert(home.includes('assets/web/mockup.webp'));assert(detail.includes('assets/web/mockup.webp'));assert(read('baca.html').includes('edisi-pengembangan/Dapur_Vibe_Coder.epub'));assert(read('js/reader.js').includes('dataset.reader'));});
 
@@ -240,3 +240,5 @@ test('CMS export preserves published IDs and protects private/draft data',()=>{
 });
 
 test('Portal UMKM Juara uses the exact owner-approved external URL',()=>{const d=JSON.parse(read('data/catalog.json'));const item=d.items.find(x=>x.id==='portal-umkm-juara');assert.equal(item.type,'app');assert.equal(item.url,"https://website-portal-umkm-juara-git-main-potal-umkm-juara.vercel.app/dashboard");assert(read('koleksi.html').includes(item.url));assert(!home.includes('href="'+item.url+'"'));});
+
+test('platform home identity and invitation are not restricted to one book or topic',()=>{assert(home.includes('<h1>Ruang Belajar dan Berbagi untuk Semua</h1>'));assert(home.includes('Saya Ferry (Noferi), pendiri Linggau AI Studio'));assert(home.includes('saya mengajak siapa saja untuk terus belajar'));assert(!home.includes('Dapur Vibe Coder mengajak'));assert(!home.includes('Pustaka Digital Gratis untuk AI dan UMKM'));});
