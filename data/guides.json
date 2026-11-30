@@ -4,7 +4,7 @@
     {
       "id": "panduan-belajar-ai-membuat-aplikasi",
       "title": "Belajar AI untuk Membuat Website dan Aplikasi UMKM",
-      "description": "Panduan pemula menentukan spesifikasi, memeriksa kode dan menguji hasil.",
+      "description": "Mulai membuat katalog website dengan AI: rumuskan kebutuhan, pahami HTML, CSS dan JavaScript, lalu uji fungsi sebelum mengembangkan sistem transaksi.",
       "category": "AI & Teknologi",
       "url": "panduan-belajar-ai-membuat-aplikasi.html",
       "publishedAt": "2026-11-29",
@@ -13,7 +13,7 @@
     {
       "id": "panduan-memulai-usaha-kuliner",
       "title": "Cara Memulai Usaha Kuliner: Hitung Modal Sebelum Sewa",
-      "description": "Uji permintaan pasar, hitung modal kerja dan titik impas.",
+      "description": "Uji minat pembeli, pisahkan modal peralatan dan modal kerja, hitung titik impas, serta periksa lokasi sebelum memutuskan membuka warung.",
       "category": "Bisnis Kuliner",
       "url": "panduan-memulai-usaha-kuliner.html",
       "publishedAt": "2026-11-29",
@@ -21,8 +21,8 @@
     },
     {
       "id": "panduan-rekonsiliasi-stok-kas-umkm",
-      "title": "Panduan Rekonsiliasi Stok dan Kas UMKM",
-      "description": "Panduan memeriksa selisih stok dan kas dalam usaha.",
+      "title": "Cara Mencocokkan Stok, Penjualan dan Kas Warung",
+      "description": "Cocokkan stok fisik, nilai penjualan, pembayaran tunai dan nontunai. Telusuri penyebab selisih berdasarkan catatan, bukan dugaan.",
       "category": "Bisnis Kuliner",
       "url": "panduan-rekonsiliasi-stok-kas-umkm.html",
       "publishedAt": "2026-11-29",

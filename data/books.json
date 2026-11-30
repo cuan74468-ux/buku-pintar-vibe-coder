@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-11-29",
+  "lastUpdated": "2026-11-30",
   "books": [
     {
       "id": "buku-pintar-vibe-coder-edisi-1",
       "title": "Dapur Vibe Coder",
       "subtitle": "Meracik Ide Menjadi Produk Digital Bersama AI",
-      "summary": "Perjalanan pengusaha kuliner, latihan aplikasi dan integritas data.",
+      "summary": "Kisah perjalanan saya belajar membangun produk digital bersama AI, dari merumuskan kebutuhan, membuat website dan aplikasi, hingga menguji keamanan dan data.",
       "author": "Noferi (Ferry)",
       "category": "Vibe Coding",
       "publishedAt": "2026-11-29",
@@ -29,7 +29,7 @@
       "id": "modal-nekat",
       "title": "Modal Nekat?",
       "subtitle": "Bekal sebelum memulai usaha kuliner.",
-      "summary": "Rani, modal kerja, dan pengalaman memulai usaha.",
+      "summary": "Bekal praktis sebelum membuka usaha kuliner: mengenali calon pembeli, menguji pasar, menghitung modal kerja dan harga jual, serta memilih lokasi dan skala usaha.",
       "author": "Noferi (Ferry)",
       "category": "Bisnis Kuliner",
       "publishedAt": "2026-11-29",
@@ -52,7 +52,7 @@
       "id": "tekor",
       "title": "Tekor",
       "subtitle": "10 kesalahan dalam mengelola usaha kuliner.",
-      "summary": "Warung Sore, rekonsiliasi stok dan kas, serta sistem kerja.",
+      "summary": "Membongkar 10 kesalahan dalam mengelola usaha kuliner, dari kebocoran kas dan stok, penetapan harga, pengelolaan karyawan, hingga promosi dan kualitas pelayanan.",
       "author": "Noferi (Ferry)",
       "category": "Bisnis Kuliner",
       "publishedAt": "2026-11-29",

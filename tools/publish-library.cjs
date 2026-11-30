@@ -50,6 +50,10 @@ function compile(read,size,exists){
  home=home.replace(/(id="booksGrid" aria-live="polite">)[\s\S]*?(<\/div><nav id="bookPagination")/,(_,x,y)=>x+fallback+y);
  home=home.replace(/(<span id="heroCounter">)[^<]*(<\/span>)/,(_,x,y)=>x+bd.books.length+' buku tersedia untuk diunduh'+y).replace(/(id="catalogCount">)[^<]*(<\/span>)/,(_,x,y)=>x+String(bd.books.length).padStart(2,'0')+' JUDUL TERSEDIA'+y);
  home=home.replace(/<script type="application\/ld\+json">([^<]+)<\/script>/,(_,raw)=>{const d=JSON.parse(raw),l=d['@graph'].find(x=>x['@type']==='ItemList');l.itemListElement=bd.books.slice(0,12).map((b,i)=>({'@type':'ListItem',position:i+1,name:b.title,url:base+b.detailUrl}));return '<script type="application/ld+json">'+json(d)+'</script>'});
+ const guideList=gd.guides.map(g=>`<li><a href="${esc(g.url)}"><strong>${esc(g.title)}</strong></a><p>${esc(g.description)}</p></li>`).join('');
+ const guideSection=/(<section id="panduan"[^>]*>[\s\S]*?<ul class="chapters">)[\s\S]*?(<\/ul><\/section>)/;
+ ok(guideSection.test(home),'Home guide boundaries missing');
+ home=home.replace(guideSection,(_,x,y)=>x+guideList+y);
  out['index.html']=home;
  const pages=[['',lastUpdated],['koleksi.html',lastUpdated],...bd.books.flatMap(b=>[[b.detailUrl,b.updatedAt],[b.readerUrl,b.updatedAt]]),...gd.guides.map(g=>[g.url,g.publishedAt])];
  out['sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+pages.map(([p,d])=>`<url><loc>${esc(base+p)}</loc><lastmod>${d}</lastmod></url>`).join('')+'</urlset>\n';
