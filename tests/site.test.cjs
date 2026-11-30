@@ -178,3 +178,41 @@ test('catalog parity and canonical authors for all books',()=>{for(const b of ca
 test('registration is the only public entry point for Chapter 1',()=>{const data=JSON.parse(read('data/resources.json'));assert.deepEqual(data.resources.map(x=>x.id),['chapter-1-registration']);assert.equal(data.resources[0].url,"https://docs.google.com/forms/d/e/1FAIpQLSfzESJyEBbfKCbc8-xBmmF4muhKqjSzf9E40__3sTAUe01NOA/viewform");for(const s of [home,detail]){const section=s.match(/<section id="chapter-1"[\s\S]*?<\/section>/)[0];assert.equal((section.match(/<a /g)||[]).length,1);assert(section.includes(data.resources[0].url));}});
 
 test('SEO coverage: canonical, crawlable guides and accurate structured data',()=>{const base='https://cuan74468-ux.github.io/buku-pintar-vibe-coder/',paths=["index.html","buku-pintar-vibe-coder-edisi-1.html","modal-nekat.html","tekor.html","baca.html","modal-nekat-baca.html","tekor-baca.html","panduan-belajar-ai-membuat-aplikasi.html","panduan-memulai-usaha-kuliner.html","panduan-rekonsiliasi-stok-kas-umkm.html"];const titles=new Set();for(const p of paths){const s=read(p),url=p==='index.html'?base:base+p;assert.equal((s.match(/rel="canonical"/g)||[]).length,1,p);assert(s.includes('rel="canonical" href="'+url+'"'));assert.equal((s.match(/<h1(?:\s|>)/g)||[]).length,1,p);const t=s.match(/<title>([^<]+)<\/title>/)[1];assert(!titles.has(t),p);titles.add(t);assert(read('sitemap.xml').includes('<loc>'+url+'</loc>'));for(const m of s.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g))JSON.parse(m[1]);}for(const p of ["panduan-belajar-ai-membuat-aplikasi.html","panduan-memulai-usaha-kuliner.html","panduan-rekonsiliasi-stok-kas-umkm.html"]){const s=read(p);assert(home.includes('href="'+p+'"'));assert(s.includes('Noferi (Ferry)'));assert(s.includes('Lubuklinggau'));assert(!s.includes('classroom.google.com'));}for(const b of catalog.books){const s=read(b.detailUrl);assert(s.includes('https://cuan74468-ux.github.io/#ferry'));assert(s.includes('https://cuan74468-ux.github.io/#studio'));for(const d of Object.values(b.downloads))assert(s.includes(base+d));}const g=JSON.parse(home.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])['@graph'];assert.equal(g.find(x=>x['@type']==='ItemList').itemListElement.length,3);});
+
+test('published edition manifest matches catalog and actual PDF/EPUB bytes',()=>{
+  const crypto=require('node:crypto');
+  const manifest=JSON.parse(read('edisi-pengembangan/manifest.json'));
+  const published=catalog.books.filter(b=>b.status==='published');
+  assert.equal(manifest.books.length,published.length);
+  assert.equal(new Set(manifest.books.map(b=>b.slug)).size,manifest.books.length);
+  for(const book of published){
+    const entries=manifest.books.filter(b=>b.title===book.title);
+    assert.equal(entries.length,1,book.title+' must have exactly one active manifest entry');
+    const entry=entries[0];
+    assert.equal(entry.status,'published',book.title);
+    assert.equal(entry.reader,book.readerUrl,book.title);
+    assert.equal(entry.pages,book.pages,book.title);
+    assert.deepEqual(entry.downloads,book.downloads,book.title);
+    for(const ext of ['pdf','epub']){
+      const file=entry.downloads[ext];
+      assert.match(file,/^edisi-pengembangan\/[A-Za-z0-9_-]+\.(pdf|epub)$/);
+      const bytes=fs.readFileSync(path.join(root,file));
+      assert.match(entry.sha256[ext],/^[a-f0-9]{64}$/);
+      assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),entry.sha256[ext],file);
+      assert.equal(bytes.subarray(0,ext==='pdf'?5:4).toString('hex'),ext==='pdf'?'255044462d':'504b0304',file+' format signature');
+    }
+  }
+});
+
+test('all production JavaScript parses and every public resource resolves locally where applicable',()=>{
+  for(const name of fs.readdirSync(path.join(root,'js')).filter(n=>n.endsWith('.js'))){
+    new vm.Script(read('js/'+name),{filename:'js/'+name});
+  }
+  for(const book of catalog.books.filter(b=>b.status==='published')){
+    for(const file of [book.readerUrl,book.detailUrl,book.cover,...Object.values(book.downloads)]){
+      assert.equal(typeof file,'string');
+      assert(!path.isAbsolute(file)&&!file.split('/').includes('..'),file);
+      assert(fs.statSync(path.join(root,file)).isFile(),file);
+    }
+  }
+});
