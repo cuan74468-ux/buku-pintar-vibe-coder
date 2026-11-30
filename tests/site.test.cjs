@@ -223,3 +223,5 @@ test('all production JavaScript parses and every public resource resolves locall
 });
 
 test('publication output is deterministic and catalog covers all registries',()=>{const {execFileSync}=require('node:child_process');execFileSync(process.execPath,['tools/publish-library.cjs','--check'],{cwd:root});const all=JSON.parse(read('data/catalog.json'));assert.equal(all.items.length,catalog.books.length+JSON.parse(read('data/resources.json')).resources.length+JSON.parse(read('data/guides.json')).guides.length);assert.equal(new Set(all.items.map(x=>x.id)).size,all.items.length);assert(read('koleksi.html').includes('id="allResults"'));});
+
+test('reader uses metadata-driven optimized archive path and bounded safe raster images',()=>{const r=read('js/reader.js');assert(r.includes('MAX_ARCHIVE')&&r.includes('MAX_TOTAL'));assert(r.includes('rasterMime')&&r.includes('URL.revokeObjectURL'));for(const b of catalog.books.filter(x=>!x.generated))assert(read(b.readerUrl).includes('assets/readers/'+b.id+'.zip'));});

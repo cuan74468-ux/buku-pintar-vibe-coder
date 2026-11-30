@@ -1,0 +1,30 @@
+name: Generate approved reader archives (candidate only)
+on:
+  push:
+    branches: [feat/library-platform-foundation]
+    paths: [.github/workflows/build-reader-assets-once.yml]
+permissions:
+  contents: write
+jobs:
+  build:
+    if: github.repository == 'cuan74468-ux/buku-pintar-vibe-coder' && github.ref == 'refs/heads/feat/library-platform-foundation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git branch --show-current)" = feat/library-platform-foundation
+          python3 tools/build-reader-assets.py
+          python3 tools/build-reader-assets.py --check
+          node tools/publish-library.cjs --check
+          git diff --exit-code
+          git add assets/readers/
+          test "$(git diff --cached --name-only | grep -v '^assets/readers/' | wc -l)" -eq 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'build: optimized current EPUB reader archives with verified parity'
+          git push origin HEAD:refs/heads/feat/library-platform-foundation

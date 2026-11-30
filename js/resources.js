@@ -12,7 +12,7 @@ fetch('data/resources.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('r
  if(data.schemaVersion!==1||!Array.isArray(data.resources))throw Error('schema');
  const ids=new Set(),f=document.createDocumentFragment();
  for(const item of data.resources){
-  if(item.status!=='published'||item.access!=='free')continue;
+  if(item.status!=='published'||item.access!=='free'||!['class-registration','course'].includes(item.type)||ids.size>=12)continue;
   const url=safeUrl(item.url);
   if(!url||!Object.hasOwn(labels,item.type)||typeof item.id!=='string'||ids.has(item.id)||typeof item.title!=='string'||!item.title.trim()||typeof item.description!=='string')throw Error('resource');
   ids.add(item.id);
