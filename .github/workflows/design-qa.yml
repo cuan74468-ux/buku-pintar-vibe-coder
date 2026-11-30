@@ -2,22 +2,26 @@ name: Design and ebook QA
 
 on:
   push:
+    branches: [main]
     paths:
-      - 'index.html'
-      - 'baca.html'
-      - 'sitemap.xml'
+      - '*.html'
+      - '*.xml'
       - 'robots.txt'
-      - 'buku-pintar-vibe-coder-edisi-1.html'
+      - '*.pdf'
+      - '*.epub'
+      - '*.jpg'
+      - '*.png'
+      - '*.svg'
+      - 'assets/**'
+      - 'edisi-pengembangan/**'
       - 'data/**'
-      - 'feed.xml'
       - 'css/**'
       - 'js/**'
       - 'tests/**'
-      - 'sampul.png'
-      - '*.pdf'
-      - '*.epub'
       - '.github/workflows/design-qa.yml'
   pull_request:
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -25,16 +29,18 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Use Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Verify JavaScript syntax
         run: |
-          node --check js/site.js
-          node --check js/library.js
-      - name: Test page integrity
+          for file in js/*.js; do node --check "$file" || exit 1; done
+      - name: Test page and ebook integrity
         run: node --test tests/site.test.cjs
