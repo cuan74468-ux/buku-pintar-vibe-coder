@@ -12,3 +12,8 @@ Run node tools/publish-library.cjs to generate all-collections page, catalog JSO
 
 ## Next gates
 Private CMS (seven tabs: koleksi, kategori, aset, edisi, pengaturan, publikasi, audit_log), reviewed metadata export, separate app repos/deployments, optimized reader images and EPUB sizes, versioned releases and analytics, domain migration and repository rules. Not yet live CMS sync. No draft manuscripts or secrets in the public repository. Current historic URLs/counters stay unchanged. Lighthouse 90+ is a target, not an assumed result.
+
+## Private CMS integration
+Seven operational tabs in the existing curatorial register: koleksi, kategori, aset, edisi, pengaturan, publikasi, audit_log. Source tab names and exact headers are enforced by tools/export-cms.cjs. The older curation tabs remain intact. No private register ID or credentials are stored in the public repository.
+
+A bound Apps Script candidate is in tools/cms-preview.gs (not installed). It only creates a private review snapshot. Export via tools/export-cms.cjs PRIVATE_SNAPSHOT.json OUTPUT_DIRECTORY YYYY-MM-DD. Only whitelisted fields from PUBLISHED/APPROVED/APPROVED rows are emitted. The exporter rejects disappearance of an existing published title and changes to existing book URLs or the existing class registration link. Review generated JSON and binary checksums, build archives, run publication generator and full CI in an explicit publication PR. Raw private snapshots must never be committed. Sync OFF until owner configures the workflow; no live Sheets API dependency.

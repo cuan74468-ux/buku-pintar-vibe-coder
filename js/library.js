@@ -166,13 +166,12 @@
     const pages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE)),current=Math.max(1,Math.min(pages,Number.isInteger(requested)?requested:1));
     return {items:filtered.slice((current-1)*PAGE_SIZE,current*PAGE_SIZE),total:filtered.length,pages,current};
   }
-  function render(books,query=''){
+  function render(books,query='',initial=false){
     const result=selectPage(books,query,category?.value||'',sort?.value||'newest',page);
     page=result.current;
-    const fragment=document.createDocumentFragment();
-    for(const book of result.items)fragment.append(bookCard(book));
-    if(!result.total)fragment.append(node('p','catalog-empty','Tidak ada buku yang cocok. Coba kata lain atau ubah kategori.'));
-    grid.replaceChildren(fragment);
+    const existing=initial?Array.from(grid.querySelectorAll('[data-book-id]')):[];
+    const same=initial&&existing.length===result.items.length&&existing.every((card,i)=>card.dataset.bookId===result.items[i].id&&card.dataset.bookUpdated===result.items[i].updatedAt);
+    if(!same){const fragment=document.createDocumentFragment();for(const book of result.items)fragment.append(bookCard(book));if(!result.total)fragment.append(node('p','catalog-empty','Tidak ada buku yang cocok. Coba kata lain atau ubah kategori.'));grid.replaceChildren(fragment);}
     const count=$('#catalogSearchCount');
     if(count)count.textContent=result.total+' dari '+books.length+' buku';
     if(pager){
@@ -201,7 +200,7 @@
       const today=localDay();
       const published=books.filter(b=>b.status==='published'&&b.publishedAt<=today)
         .sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt)||a.title.localeCompare(b.title,'id'));
-      render(published);
+      render(published,'',true);
       featuredBook(published[0]);
       upcomingNotice(books,today);
       if(search){

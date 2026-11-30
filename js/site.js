@@ -37,13 +37,14 @@
     ticking=true;
     requestAnimationFrame(renderProgress);
   }
-  renderProgress();
+  updateProgress();
   window.addEventListener('scroll',updateProgress,{passive:true});
   window.addEventListener('resize',updateProgress,{passive:true});
 
   const reduceMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   if(!reduceMotion&&'IntersectionObserver' in window){
     const nodes=[...document.querySelectorAll('[data-reveal]')];
+    if(!nodes.length)return;
     const observer=new IntersectionObserver(entries=>{
       for(const entry of entries){
         if(entry.isIntersecting){
