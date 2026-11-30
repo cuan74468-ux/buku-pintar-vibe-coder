@@ -2,7 +2,7 @@ name: Dapur Vibe Coder Lighthouse mobile
 on:
   pull_request:
     branches: [main]
-    paths: ['*.html','css/**','js/**','sitemap.xml','robots.txt','.github/workflows/lighthouse-mobile.yml','tests/lighthouse-report.cjs']
+    paths: ['*.html','css/**','js/**','data/**','edisi-pengembangan/**','sitemap.xml','robots.txt','.github/workflows/lighthouse-mobile.yml','tests/lighthouse-report.cjs']
   workflow_dispatch:
 permissions:
   contents: read

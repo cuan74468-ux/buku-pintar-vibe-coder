@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "lastUpdated": "2026-11-29",
+  "items": [
+    {
+      "id": "panduan-belajar-ai-membuat-aplikasi",
+      "type": "article",
+      "title": "Belajar AI untuk Membuat Website dan Aplikasi UMKM",
+      "description": "Panduan pemula menentukan spesifikasi, memeriksa kode dan menguji hasil.",
+      "category": "AI & Teknologi",
+      "publishedAt": "2026-11-29",
+      "url": "panduan-belajar-ai-membuat-aplikasi.html"
+    },
+    {
+      "id": "panduan-memulai-usaha-kuliner",
+      "type": "article",
+      "title": "Cara Memulai Usaha Kuliner: Hitung Modal Sebelum Sewa",
+      "description": "Uji permintaan pasar, hitung modal kerja dan titik impas.",
+      "category": "Bisnis Kuliner",
+      "publishedAt": "2026-11-29",
+      "url": "panduan-memulai-usaha-kuliner.html"
+    },
+    {
+      "id": "chapter-1-registration",
+      "type": "class",
+      "title": "Daftar kelas gratis",
+      "description": "Lengkapi formulir pendaftaran. Tautan akses Google Classroom akan muncul setelah seluruh data diisi; materi dan video tersedia di dalam kelas.",
+      "category": "AI & Teknologi",
+      "publishedAt": "2026-11-29",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSfzESJyEBbfKCbc8-xBmmF4muhKqjSzf9E40__3sTAUe01NOA/viewform",
+      "requiresAccount": false
+    },
+    {
+      "id": "buku-pintar-vibe-coder-edisi-1",
+      "type": "ebook",
+      "title": "Dapur Vibe Coder",
+      "description": "Perjalanan pengusaha kuliner, latihan aplikasi dan integritas data.",
+      "category": "Vibe Coding",
+      "author": "Noferi (Ferry)",
+      "publishedAt": "2026-11-29",
+      "url": "buku-pintar-vibe-coder-edisi-1.html",
+      "cover": "assets/web/mockup.webp"
+    },
+    {
+      "id": "modal-nekat",
+      "type": "ebook",
+      "title": "Modal Nekat?",
+      "description": "Rani, modal kerja, dan pengalaman memulai usaha.",
+      "category": "Bisnis Kuliner",
+      "author": "Noferi (Ferry)",
+      "publishedAt": "2026-11-29",
+      "url": "modal-nekat.html",
+      "cover": "modal-nekat-cover.jpg"
+    },
+    {
+      "id": "panduan-rekonsiliasi-stok-kas-umkm",
+      "type": "article",
+      "title": "Panduan Rekonsiliasi Stok dan Kas UMKM",
+      "description": "Panduan memeriksa selisih stok dan kas dalam usaha.",
+      "category": "Bisnis Kuliner",
+      "publishedAt": "2026-11-29",
+      "url": "panduan-rekonsiliasi-stok-kas-umkm.html"
+    },
+    {
+      "id": "tekor",
+      "type": "ebook",
+      "title": "Tekor",
+      "description": "Warung Sore, rekonsiliasi stok dan kas, serta sistem kerja.",
+      "category": "Bisnis Kuliner",
+      "author": "Noferi (Ferry)",
+      "publishedAt": "2026-11-29",
+      "url": "tekor.html",
+      "cover": "tekor-cover.jpg"
+    }
+  ]
+}

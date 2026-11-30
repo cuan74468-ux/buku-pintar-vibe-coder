@@ -2,7 +2,7 @@ name: Library redesign browser QA
 on:
   pull_request:
     branches: [main]
-    paths: ['index.html','buku-pintar-vibe-coder-edisi-1.html','baca.html','css/**','js/**','tests/**','.github/workflows/library-browser.yml']
+    paths: ['*.html','css/**','js/**','data/**','edisi-pengembangan/**','tests/**','tools/publish-library.cjs','.github/workflows/library-browser.yml']
   workflow_dispatch:
 permissions:
   contents: read
